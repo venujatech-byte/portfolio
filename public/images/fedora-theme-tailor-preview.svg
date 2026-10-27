@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="fedoraBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a" />
+      <stop offset="100%" stop-color="#12161f" />
+    </linearGradient>
+    <linearGradient id="fedoraBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#fedoraBg)" />
+
+  <!-- Window Container -->
+  <rect x="70" y="45" width="660" height="360" rx="14" fill="#0d0e12" stroke="#232733" stroke-width="1.5" />
+  
+  <!-- Titlebar -->
+  <rect x="70" y="45" width="660" height="42" rx="14" fill="#141824" />
+  <rect x="70" y="75" width="660" height="12" fill="#141824" />
+  <circle cx="96" cy="66" r="5" fill="#ef4444" opacity="0.8" />
+  <circle cx="114" cy="66" r="5" fill="#f59e0b" opacity="0.8" />
+  <circle cx="132" cy="66" r="5" fill="#10b981" opacity="0.8" />
+  <text x="400" y="70" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#94a3b8" font-weight="600">Fedora Theme Tailor // GTK &amp; GNOME Shell Configurator</text>
+
+  <!-- Navigation bar inside app -->
+  <rect x="90" y="105" width="620" height="40" rx="8" fill="#181e2e" stroke="#2563eb" stroke-opacity="0.3" stroke-width="1" />
+  <rect x="95" y="110" width="130" height="30" rx="6" fill="#2563eb" opacity="0.25" />
+  <text x="160" y="130" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#60a5fa" font-weight="bold">🎨 GTK 4 &amp; Libadwaita</text>
+  <text x="290" y="130" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748b">GTK 3 Themes</text>
+  <text x="420" y="130" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748b">GNOME Shell</text>
+  <text x="540" y="130" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748b">Icon Packs</text>
+  <text x="650" y="130" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#64748b">Presets</text>
+
+  <!-- Left: Controls -->
+  <rect x="90" y="160" width="290" height="225" rx="10" fill="#12151e" stroke="#1e2433" stroke-width="1" />
+  <text x="110" y="190" font-family="sans-serif" font-size="12" fill="#ffffff" font-weight="bold">Accent Color Palette</text>
+  
+  <circle cx="125" cy="220" r="14" fill="#2563eb" stroke="#ffffff" stroke-width="2" />
+  <circle cx="165" cy="220" r="12" fill="#0ea5e9" />
+  <circle cx="205" cy="220" r="12" fill="#10b981" />
+  <circle cx="245" cy="220" r="12" fill="#f59e0b" />
+  <circle cx="285" cy="220" r="12" fill="#ec4899" />
+  <circle cx="325" cy="220" r="12" fill="#8b5cf6" />
+
+  <text x="110" y="265" font-family="sans-serif" font-size="11" fill="#94a3b8">Dark Mode Intensity</text>
+  <rect x="110" y="278" width="250" height="8" rx="4" fill="#1e293b" />
+  <rect x="110" y="278" width="180" height="8" rx="4" fill="#2563eb" />
+  <circle cx="290" cy="282" r="7" fill="#ffffff" />
+
+  <text x="110" y="320" font-family="sans-serif" font-size="11" fill="#94a3b8">Active Backend</text>
+  <rect x="110" y="332" width="250" height="34" rx="6" fill="#1e2433" />
+  <text x="125" y="353" font-family="monospace" font-size="11" fill="#38bdf8">Tauri v2 + Rust Core</text>
+
+  <!-- Right: Real-time Live Preview -->
+  <rect x="400" y="160" width="310" height="225" rx="10" fill="#12151e" stroke="#1e2433" stroke-width="1" />
+  <text x="420" y="190" font-family="sans-serif" font-size="12" fill="#ffffff" font-weight="bold">Live Shell &amp; GTK Preview</text>
+  
+  <rect x="420" y="210" width="270" height="65" rx="8" fill="#1a2030" stroke="#2563eb" stroke-opacity="0.4" stroke-width="1" />
+  <rect x="435" y="225" width="70" height="18" rx="4" fill="#2563eb" />
+  <text x="470" y="238" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#ffffff" font-weight="bold">Primary</text>
+  <rect x="515" y="225" width="70" height="18" rx="4" fill="#1e293b" />
+  <text x="550" y="238" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94a3b8">Secondary</text>
+  <text x="435" y="262" font-family="monospace" font-size="10" fill="#60a5fa">@accent_color: #2563eb</text>
+
+  <rect x="420" y="290" width="270" height="80" rx="8" fill="#1a2030" stroke="#1e2433" stroke-width="1" />
+  <text x="435" y="315" font-family="monospace" font-size="10" fill="#22c55e">✓ CSS generated for GTK 3/4</text>
+  <text x="435" y="335" font-family="monospace" font-size="10" fill="#94a3b8">✓ GNOME Shell assets linked</text>
+  <text x="435" y="355" font-family="monospace" font-size="10" fill="#60a5fa">✓ Snapshot backup created</text>
+</svg>

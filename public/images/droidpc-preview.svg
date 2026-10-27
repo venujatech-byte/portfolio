@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="droidpcBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a" />
+      <stop offset="100%" stop-color="#15121f" />
+    </linearGradient>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#droidpcBg)" />
+
+  <!-- App window -->
+  <rect x="70" y="45" width="660" height="360" rx="14" fill="#0d0b14" stroke="#251f38" stroke-width="1.5" />
+  
+  <!-- Titlebar -->
+  <rect x="70" y="45" width="660" height="42" rx="14" fill="#141120" />
+  <rect x="70" y="75" width="660" height="12" fill="#141120" />
+  <circle cx="96" cy="66" r="5" fill="#ef4444" opacity="0.8" />
+  <circle cx="114" cy="66" r="5" fill="#f59e0b" opacity="0.8" />
+  <circle cx="132" cy="66" r="5" fill="#10b981" opacity="0.8" />
+  <text x="400" y="70" text-anchor="middle" font-family="monospace" font-size="12" fill="#c084fc" font-weight="600">Droidpc // Zero-Copy Android Runtime on Linux (Wayland)</text>
+
+  <!-- Left: Architectural Stack -->
+  <rect x="90" y="105" width="310" height="280" rx="10" fill="#110e1a" stroke="#241c38" stroke-width="1" />
+  <text x="110" y="132" font-family="sans-serif" font-size="12" fill="#ffffff" font-weight="bold">Zero-Copy Graphics &amp; User-Space Pipe</text>
+
+  <rect x="105" y="150" width="280" height="48" rx="6" fill="#1a1529" stroke="#9333ea" stroke-opacity="0.4" stroke-width="1" />
+  <text x="120" y="170" font-family="sans-serif" font-size="11" fill="#e9d5ff" font-weight="bold">LineageOS Userspace Container</text>
+  <text x="120" y="188" font-family="monospace" font-size="9" fill="#a855f7">LXC / Mount namespaces • Android HAL bridging</text>
+
+  <rect x="105" y="210" width="280" height="48" rx="6" fill="#1a1529" stroke="#3b82f6" stroke-opacity="0.4" stroke-width="1" />
+  <text x="120" y="230" font-family="sans-serif" font-size="11" fill="#dbeafe" font-weight="bold">DMA-BUF Zero-Copy Render Pipeline</text>
+  <text x="120" y="248" font-family="monospace" font-size="9" fill="#60a5fa">Wayland Subsurface • Direct DRM/KMS allocation</text>
+
+  <rect x="105" y="270" width="280" height="48" rx="6" fill="#1a1529" stroke="#22c55e" stroke-opacity="0.4" stroke-width="1" />
+  <text x="120" y="290" font-family="sans-serif" font-size="11" fill="#dcfce7" font-weight="bold">Low-Latency Gaming Input Injection</text>
+  <text x="120" y="308" font-family="monospace" font-size="9" fill="#4ade80">uinput virtual evdev &amp; key-mapping engine</text>
+
+  <rect x="105" y="330" width="280" height="42" rx="6" fill="#141021" stroke="#251f38" stroke-width="1" />
+  <text x="120" y="355" font-family="monospace" font-size="10" fill="#a1a1aa">> Host Linux Kernel (binder, ashmem)</text>
+
+  <!-- Right: Metrics -->
+  <rect x="420" y="105" width="290" height="135" rx="10" fill="#110e1a" stroke="#241c38" stroke-width="1" />
+  <text x="440" y="132" font-family="sans-serif" font-size="12" fill="#ffffff" font-weight="bold">Performance Overhead</text>
+  <text x="440" y="175" font-family="sans-serif" font-size="34" fill="#a855f7" font-weight="bold">&lt; 2 ms</text>
+  <text x="560" y="175" font-family="sans-serif" font-size="11" fill="#9ca3af">Frame buffer pass-through</text>
+  <text x="440" y="215" font-family="monospace" font-size="10" fill="#22c55e">✓ Zero virtual machine overhead</text>
+
+  <rect x="420" y="250" width="290" height="135" rx="10" fill="#110e1a" stroke="#241c38" stroke-width="1" />
+  <text x="440" y="278" font-family="sans-serif" font-size="12" fill="#ffffff" font-weight="bold">Host Compositor</text>
+  <text x="440" y="305" font-family="monospace" font-size="11" fill="#60a5fa">Protocol: Wayland (xdg-shell)</text>
+  <text x="440" y="325" font-family="monospace" font-size="11" fill="#e9d5ff">Language: Rust (100% memory-safe)</text>
+  <text x="440" y="348" font-family="monospace" font-size="10" fill="#71717a">Target: High-FPS Android emulation on PC</text>
+</svg>

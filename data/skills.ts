@@ -16,13 +16,14 @@ export const skillCategories: SkillCategory[] = [
   {
     id: "programming",
     name: "Programming Languages",
-    description: "Core languages for software, system scripting, web, and microcontrollers.",
+    description: "Core languages for systems software, backend, web, and microcontrollers.",
     icon: "Code2",
     skills: [
+      { name: "Rust (Systems & GUI)", highlight: true },
       { name: "Python", highlight: true },
-      { name: "C++ (Arduino & Embedded)", highlight: true },
-      { name: "JavaScript", highlight: true },
+      { name: "C++ (Embedded & Systems)", highlight: true },
       { name: "TypeScript", highlight: true },
+      { name: "JavaScript", highlight: true },
     ],
   },
   {
@@ -69,15 +70,16 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: "systems-devops",
-    name: "Systems, DevOps & Tools",
-    description: "Command line administration, version control, and development environments.",
+    name: "Systems, DevOps & Desktop Tools",
+    description: "Linux systems, desktop GUI frameworks, containers, and development environments.",
     icon: "Terminal",
     skills: [
-      { name: "Linux OS & Command Line", highlight: true },
-      { name: "Linux Containers" },
-      { name: "Git & GitHub", highlight: true },
+      { name: "Linux OS (Fedora/Wayland)", highlight: true },
+      { name: "Tauri v2 & egui (Rust GUI)", highlight: true },
+      { name: "Linux Containers & TUN/TAP", highlight: true },
+      { name: "Git & GitHub Workflows", highlight: true },
+      { name: "ADB & Android Tooling", highlight: true },
       { name: "Visual Studio Code" },
-      { name: "Android Studio" },
     ],
   },
   {

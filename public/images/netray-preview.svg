@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a" />
+      <stop offset="100%" stop-color="#141414" />
+    </linearGradient>
+    <linearGradient id="blueGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="url(#bg)" />
+
+  <!-- Grid overlay -->
+  <g opacity="0.1" stroke="#3b82f6" stroke-width="1">
+    <line x1="0" y1="90" x2="800" y2="90" />
+    <line x1="0" y1="180" x2="800" y2="180" />
+    <line x1="0" y1="270" x2="800" y2="270" />
+    <line x1="0" y1="360" x2="800" y2="360" />
+    <line x1="160" y1="0" x2="160" y2="450" />
+    <line x1="320" y1="0" x2="320" y2="450" />
+    <line x1="480" y1="0" x2="480" y2="450" />
+    <line x1="640" y1="0" x2="640" y2="450" />
+  </g>
+
+  <!-- Window chrome -->
+  <rect x="80" y="50" width="640" height="350" rx="12" fill="#0d0d0d" stroke="#262626" stroke-width="1.5" />
+  
+  <!-- Window titlebar -->
+  <rect x="80" y="50" width="640" height="42" rx="12" fill="#171717" />
+  <rect x="80" y="80" width="640" height="12" fill="#171717" />
+  <circle cx="106" cy="71" r="5" fill="#ef4444" opacity="0.8" />
+  <circle cx="124" cy="71" r="5" fill="#f59e0b" opacity="0.8" />
+  <circle cx="142" cy="71" r="5" fill="#10b981" opacity="0.8" />
+  <text x="400" y="75" text-anchor="middle" font-family="monospace" font-size="12" fill="#9ca3af" font-weight="600">Netray // V2Ray &amp; Xray Client</text>
+
+  <!-- Left Sidebar -->
+  <rect x="80" y="92" width="160" height="308" fill="#111111" stroke="#262626" stroke-width="1" />
+  <rect x="95" y="115" width="130" height="28" rx="6" fill="#2563eb" opacity="0.2" stroke="#2563eb" stroke-width="1" />
+  <text x="110" y="133" font-family="sans-serif" font-size="11" fill="#60a5fa" font-weight="bold">⚡ Proxies</text>
+  <text x="110" y="170" font-family="sans-serif" font-size="11" fill="#737373">TUN Routing</text>
+  <text x="110" y="200" font-family="sans-serif" font-size="11" fill="#737373">Routing Rules</text>
+  <text x="110" y="230" font-family="sans-serif" font-size="11" fill="#737373">Live Logs</text>
+  <text x="110" y="260" font-family="sans-serif" font-size="11" fill="#737373">Settings</text>
+
+  <!-- Main Panel -->
+  <!-- Status Card -->
+  <rect x="260" y="115" width="440" height="75" rx="8" fill="#141414" stroke="#262626" stroke-width="1" />
+  <circle cx="285" cy="152" r="8" fill="#2563eb" />
+  <circle cx="285" cy="152" r="14" fill="none" stroke="#2563eb" stroke-width="1.5" opacity="0.4" />
+  <text x="310" y="146" font-family="sans-serif" font-size="13" fill="#ffffff" font-weight="bold">Core Active &amp; Connected</text>
+  <text x="310" y="164" font-family="monospace" font-size="10" fill="#2563eb">TUN: tun0 | GNOME System Proxy Enabled</text>
+
+  <!-- Metrics cards -->
+  <rect x="260" y="205" width="135" height="70" rx="8" fill="#141414" stroke="#262626" stroke-width="1" />
+  <text x="275" y="228" font-family="sans-serif" font-size="10" fill="#737373" text-transform="uppercase">Protocol</text>
+  <text x="275" y="255" font-family="sans-serif" font-size="16" fill="#ffffff" font-weight="bold">VLESS / XTLS</text>
+
+  <rect x="410" y="205" width="140" height="70" rx="8" fill="#141414" stroke="#262626" stroke-width="1" />
+  <text x="425" y="228" font-family="sans-serif" font-size="10" fill="#737373" text-transform="uppercase">Latency</text>
+  <text x="425" y="255" font-family="sans-serif" font-size="16" fill="#3b82f6" font-weight="bold">18 ms</text>
+
+  <rect x="565" y="205" width="135" height="70" rx="8" fill="#141414" stroke="#262626" stroke-width="1" />
+  <text x="580" y="228" font-family="sans-serif" font-size="10" fill="#737373" text-transform="uppercase">Toolkit</text>
+  <text x="580" y="255" font-family="sans-serif" font-size="16" fill="#ffffff" font-weight="bold">Rust + Iced</text>
+
+  <!-- Node list preview -->
+  <rect x="260" y="290" width="440" height="90" rx="8" fill="#141414" stroke="#262626" stroke-width="1" />
+  <text x="275" y="315" font-family="monospace" font-size="11" fill="#9ca3af">> [Node 01] HK-Ultra-VLESS | ping 18ms | active</text>
+  <text x="275" y="338" font-family="monospace" font-size="11" fill="#525252">> [Node 02] SG-Direct-Shadowsocks | ping 32ms</text>
+  <text x="275" y="361" font-family="monospace" font-size="11" fill="#525252">> [Node 03] US-Tunnel-SSH | ping 142ms</text>
+
+  <!-- Rust badge -->
+  <rect x="620" y="60" width="85" height="22" rx="4" fill="#2563eb" opacity="0.15" stroke="#2563eb" stroke-width="1" />
+  <text x="662" y="75" text-anchor="middle" font-family="monospace" font-size="10" fill="#60a5fa" font-weight="bold">RUST CORE</text>
+</svg>

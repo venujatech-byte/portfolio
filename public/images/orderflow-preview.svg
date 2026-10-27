@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="orderBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0a0a" />
+      <stop offset="100%" stop-color="#141419" />
+    </linearGradient>
+  </defs>
+
+  <rect width="100%" height="100%" fill="url(#orderBg)" />
+
+  <!-- App window -->
+  <rect x="70" y="45" width="660" height="360" rx="14" fill="#0d0d12" stroke="#262633" stroke-width="1.5" />
+  
+  <!-- Titlebar -->
+  <rect x="70" y="45" width="660" height="42" rx="14" fill="#14141e" />
+  <rect x="70" y="75" width="660" height="12" fill="#14141e" />
+  <circle cx="96" cy="66" r="5" fill="#ef4444" opacity="0.8" />
+  <circle cx="114" cy="66" r="5" fill="#f59e0b" opacity="0.8" />
+  <circle cx="132" cy="66" r="5" fill="#10b981" opacity="0.8" />
+  <text x="400" y="70" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#a5b4fc" font-weight="600">Orderflow // Automated Customer Order &amp; Self-Order Bot</text>
+
+  <!-- Left: Live Orders Feed -->
+  <rect x="90" y="105" width="310" height="280" rx="10" fill="#111118" stroke="#1f1f2e" stroke-width="1" />
+  <text x="110" y="132" font-family="sans-serif" font-size="12" fill="#ffffff" font-weight="bold">Live Inbound Order Pipeline</text>
+
+  <!-- Order 1 -->
+  <rect x="105" y="150" width="280" height="65" rx="8" fill="#171724" stroke="#2563eb" stroke-opacity="0.5" stroke-width="1" />
+  <text x="120" y="172" font-family="sans-serif" font-size="11" fill="#ffffff" font-weight="bold">#ORD-9481 • Self-Order Bot</text>
+  <text x="120" y="192" font-family="monospace" font-size="10" fill="#60a5fa">2x Custom Item • LKR 4,800 • Paid Online</text>
+  <rect x="315" y="160" width="55" height="18" rx="4" fill="#22c55e" opacity="0.2" />
+  <text x="342" y="173" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#4ade80" font-weight="bold">Auto-Sync</text>
+
+  <!-- Order 2 -->
+  <rect x="105" y="225" width="280" height="65" rx="8" fill="#14141f" stroke="#1f1f2e" stroke-width="1" />
+  <text x="120" y="247" font-family="sans-serif" font-size="11" fill="#ffffff" font-weight="bold">#ORD-9480 • Messenger Workflow</text>
+  <text x="120" y="267" font-family="monospace" font-size="10" fill="#94a3b8">1x Retail Package • LKR 2,250 • COD</text>
+  <rect x="315" y="235" width="55" height="18" rx="4" fill="#3b82f6" opacity="0.2" />
+  <text x="342" y="248" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#60a5fa" font-weight="bold">Dispatch</text>
+
+  <!-- Order 3 -->
+  <rect x="105" y="300" width="280" height="65" rx="8" fill="#14141f" stroke="#1f1f2e" stroke-width="1" />
+  <text x="120" y="322" font-family="sans-serif" font-size="11" fill="#a1a1aa">#ORD-9479 • Webhook Trigger</text>
+  <text x="120" y="342" font-family="monospace" font-size="10" fill="#71717a">Delivered &amp; Receipt Dispatched</text>
+
+  <!-- Right: Architecture & Analytics -->
+  <rect x="420" y="105" width="290" height="135" rx="10" fill="#111118" stroke="#1f1f2e" stroke-width="1" />
+  <text x="440" y="132" font-family="sans-serif" font-size="12" fill="#ffffff" font-weight="bold">Automation Engine</text>
+  <text x="440" y="155" font-family="monospace" font-size="10" fill="#60a5fa">Backend: Python &amp; REST APIs</text>
+  <text x="440" y="175" font-family="monospace" font-size="10" fill="#38bdf8">Database: MySQL (orderflow_db.sql)</text>
+  <text x="440" y="195" font-family="monospace" font-size="10" fill="#a855f7">Edge/Deploy: Cloudflare Workers</text>
+  <text x="440" y="215" font-family="monospace" font-size="10" fill="#22c55e">Trigger: Automated Receipt &amp; Status Bot</text>
+
+  <rect x="420" y="250" width="290" height="135" rx="10" fill="#111118" stroke="#1f1f2e" stroke-width="1" />
+  <text x="440" y="278" font-family="sans-serif" font-size="12" fill="#ffffff" font-weight="bold">Order Fulfillment Velocity</text>
+  <text x="440" y="310" font-family="sans-serif" font-size="28" fill="#3b82f6" font-weight="bold">94.2%</text>
+  <text x="545" y="310" font-family="sans-serif" font-size="10" fill="#9ca3af">Zero-touch auto processed</text>
+  <text x="440" y="345" font-family="monospace" font-size="10" fill="#71717a">Reduced manual merchant chat time by 80%</text>
+</svg>

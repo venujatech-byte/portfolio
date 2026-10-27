@@ -12,38 +12,74 @@ export default function GithubSection() {
     {
       num: "01",
       name: "Vendly.lk",
-      description: "Online Business Management System (Web Application frontend & real-time integration).",
-      language: "JavaScript / React",
+      description: "Centralized SME business management system with AI chatbot order automation, multi-channel inventory, and billing.",
+      language: "React / Flask / Firebase",
       langColor: "bg-yellow-400",
       url: "https://github.com/venujatech-byte/Vendly.lk.git",
       tag: "Web Platform",
     },
     {
       num: "02",
-      name: "Vendly.lk-app",
-      description: "Mobile companion application for Vendly merchant operations and order fulfillment.",
-      language: "React Native / JS",
-      langColor: "bg-blue-400",
-      url: "https://github.com/venujatech-byte/Vendly.lk-app.git",
-      tag: "Mobile",
+      name: "Netray",
+      description: "Modern, ultra-fast VPN, V2Ray/Xray, and SSH tunneling client in Rust with Iced GUI, Linux TUN routing, and GNOME proxy control.",
+      language: "Rust",
+      langColor: "bg-orange-500",
+      url: "https://github.com/venujatech-byte/Netray.git",
+      tag: "Rust Network Tool",
     },
     {
       num: "03",
-      name: "Server_Launcher",
-      description: "Tkinter-based desktop utility to start, stop, monitor, and clean developer server ports.",
-      language: "Python",
+      name: "FEDORA-THEME-TAILOR",
+      description: "GTK 3, GTK 4 (Libadwaita), and GNOME Shell appearance customizer for Fedora Linux with live previews and snapshot backups.",
+      language: "Tauri v2 / TypeScript / Rust",
+      langColor: "bg-blue-400",
+      url: "https://github.com/venujatech-byte/FEDORA-THEME-TAILOR.git",
+      tag: "Desktop App",
+    },
+    {
+      num: "04",
+      name: "droidm",
+      description: "Fast Android device manager GUI for Linux built in Rust with egui/eframe, integrating ADB, wireless pairing, and scrcpy.",
+      language: "Rust / ADB",
       langColor: "bg-emerald-400",
+      url: "https://github.com/venujatech-byte/droidm.git",
+      tag: "Android Utility",
+    },
+    {
+      num: "05",
+      name: "Droidpc",
+      description: "Zero-copy Android container runtime and low-latency gaming input engine in Rust for Linux Wayland with LineageOS user-space.",
+      language: "Rust / Linux Containers",
+      langColor: "bg-purple-400",
+      url: "https://github.com/venujatech-byte/Droidpc.git",
+      tag: "Systems Engine",
+    },
+    {
+      num: "06",
+      name: "orderflow-project",
+      description: "Automated self-order and customer commerce engine with Python backend, MySQL relational storage, and Cloudflare integration.",
+      language: "Python / MySQL",
+      langColor: "bg-sky-400",
+      url: "https://github.com/venujatech-byte/orderflow-project.git",
+      tag: "Automation Bot",
+    },
+    {
+      num: "07",
+      name: "Server_Launcher",
+      description: "Lightweight dev server launcher GUI in Rust (egui) and Python (Tkinter) with port monitoring and one-click process termination.",
+      language: "Rust / Python",
+      langColor: "bg-amber-400",
       url: "https://github.com/venujatech-byte/Server_Launcher.git",
       tag: "Developer Tool",
     },
     {
-      num: "04",
+      num: "08",
       name: "ESP_Weather_BOT",
-      description: "ESP32 weather monitoring station with real-time Telegram rain alerts and sensor polling.",
+      description: "Hyper-local ESP32 weather monitoring station correlating physical rain sensors with forecast APIs to dispatch Telegram alerts.",
       language: "C++ / Embedded",
-      langColor: "bg-sky-400",
+      langColor: "bg-cyan-400",
       url: "https://github.com/venujatech-byte/ESP_Weather_BOT.git",
-      tag: "IoT & Automation",
+      tag: "IoT & Firmware",
     },
   ];
 
@@ -61,8 +97,7 @@ export default function GithubSection() {
                 Verified Code on <span className="text-blue-500">GitHub</span>
               </h2>
               <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mt-4 max-w-2xl">
-                Inspect public repositories spanning responsive web apps, embedded IoT C++ firmware,
-                and desktop utilities on{" "}
+                Inspect public repositories spanning responsive web platforms, native Rust desktop utilities, Linux container runtimes, and embedded IoT firmware on{" "}
                 <span className="text-blue-400 font-mono font-medium">github.com/venujatech-byte</span>.
               </p>
             </div>
@@ -92,7 +127,7 @@ export default function GithubSection() {
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
+                transition={{ duration: 0.4, delay: idx * 0.05 }}
                 className="p-6 rounded-2xl bg-neutral-950/80 hover:bg-neutral-900 border border-neutral-900 hover:border-neutral-800 transition-all duration-300 group flex flex-col justify-between"
               >
                 <div>
