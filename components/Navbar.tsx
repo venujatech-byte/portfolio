@@ -120,7 +120,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="md:hidden glass-nav px-4 py-5"
+            className="lg:hidden glass-nav px-4 py-5 border-b border-neutral-900"
           >
             <div className="flex flex-col gap-2">
               {navLinks.map((link) => (

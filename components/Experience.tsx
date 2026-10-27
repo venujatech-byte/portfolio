@@ -125,7 +125,7 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="surface-card p-7 sm:p-9 md:p-11"
+              className="surface-card p-5 sm:p-8 md:p-11"
             >
               <div className="grid gap-8 md:grid-cols-12 md:gap-12">
                 {/* Left Column: Role Details */}

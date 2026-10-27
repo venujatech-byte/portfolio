@@ -107,7 +107,7 @@ export default function Education() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5 }}
-            className="surface-card p-7 sm:p-9 flex flex-col justify-between"
+            className="surface-card p-5 sm:p-7 md:p-9 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-4 mb-4">
@@ -119,10 +119,10 @@ export default function Education() {
                   Upcoming Jan 2027
                 </span>
               </div>
-              <h3 className="text-2xl font-bold text-white tracking-tight mb-2">
+              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
                 BSc (Hons) in Computer Science
               </h3>
-              <p className="text-neutral-300 text-sm font-semibold mb-4">
+              <p className="text-neutral-300 text-xs sm:text-sm font-semibold mb-4">
                 University of Westminster, UK &amp; Informatics Institute of Technology (IIT), Sri Lanka
               </p>
               <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-6">
@@ -142,7 +142,7 @@ export default function Education() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="surface-card p-7 sm:p-9 flex flex-col justify-between"
+            className="surface-card p-5 sm:p-7 md:p-9 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-4 mb-4">
@@ -154,10 +154,10 @@ export default function Education() {
                   July 2026 – Sept 2026
                 </span>
               </div>
-              <h3 className="text-2xl font-bold text-white tracking-tight mb-2">
+              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
                 InfoSchol Induction Program
               </h3>
-              <p className="text-neutral-300 text-sm font-semibold mb-4">
+              <p className="text-neutral-300 text-xs sm:text-sm font-semibold mb-4">
                 Informatics Institute of Technology (IIT), Sri Lanka
               </p>
               <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-6">
@@ -184,7 +184,7 @@ export default function Education() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5 }}
-            className="surface-card p-7 sm:p-9"
+            className="surface-card p-5 sm:p-7 md:p-9"
           >
             <div className="flex items-center justify-between gap-4 mb-4">
               <span className="chip text-[11px] border-neutral-800 text-neutral-300 font-medium">
@@ -204,7 +204,7 @@ export default function Education() {
             </p>
 
             {/* Results Grid */}
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {alResults.map((res) => (
                 <div
                   key={res.subject}
@@ -231,7 +231,7 @@ export default function Education() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="surface-card p-7 sm:p-9"
+            className="surface-card p-5 sm:p-7 md:p-9"
           >
             <div className="flex items-center justify-between gap-4 mb-4">
               <span className="chip text-[11px] border-neutral-800 text-neutral-300 font-medium">
@@ -251,7 +251,7 @@ export default function Education() {
             </p>
 
             {/* Results Grid with Collapsible Expansion */}
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {(showAllOL ? olResults : olResults.slice(0, 4)).map((res) => (
                 <div
                   key={res.subject}

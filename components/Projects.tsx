@@ -64,7 +64,7 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="flex items-center justify-start sm:justify-center mb-12 overflow-x-auto pb-2 scrollbar-none"
+          className="-mx-4 px-4 sm:mx-0 sm:px-0 flex items-center justify-start sm:justify-center mb-10 sm:mb-12 overflow-x-auto pb-2 scrollbar-none"
         >
           <div className="flex items-center gap-1.5 p-1 rounded-full border border-neutral-900 bg-neutral-950/80">
             {filterOptions.map((category) => {

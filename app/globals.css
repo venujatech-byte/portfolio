@@ -19,6 +19,7 @@ html {
   scroll-behavior: smooth;
   color-scheme: dark;
   background-color: #000000;
+  overflow-x: hidden;
 }
 
 body {
@@ -28,6 +29,7 @@ body {
   overflow-x: hidden;
   min-height: 100vh;
   position: relative;
+  width: 100%;
 }
 
 ::selection {

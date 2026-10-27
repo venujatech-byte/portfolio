@@ -83,7 +83,7 @@ export default function Contact() {
               <div className="flex flex-wrap gap-3 mt-6">
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="group inline-flex items-center gap-2 rounded-full px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs tracking-[0.16em] uppercase transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-blue-600/20"
+                  className="w-full sm:w-auto justify-center group inline-flex items-center gap-2 rounded-full px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs tracking-[0.16em] uppercase transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-blue-600/20"
                 >
                   <Mail className="w-3.5 h-3.5" />
                   Email Me
@@ -93,7 +93,7 @@ export default function Contact() {
                   href={linkedInUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full px-6 py-3 border border-neutral-800 hover:border-blue-600 hover:bg-blue-600/10 text-neutral-300 hover:text-white font-semibold text-xs tracking-[0.16em] uppercase transition-all duration-300"
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2 rounded-full px-6 py-3 border border-neutral-800 hover:border-blue-600 hover:bg-blue-600/10 text-neutral-300 hover:text-white font-semibold text-xs tracking-[0.16em] uppercase transition-all duration-300"
                 >
                   <Linkedin className="w-3.5 h-3.5" />
                   Connect on LinkedIn
@@ -105,17 +105,17 @@ export default function Contact() {
             <div className="space-y-3">
               {/* Email Card with Copy button */}
               <div className="surface-card p-4 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[11px] text-neutral-500 font-mono block">
                       Email Address
                     </span>
                     <a
                       href={`mailto:${contactEmail}`}
-                      className="text-xs sm:text-sm font-semibold text-white hover:text-blue-400 transition-colors font-mono"
+                      className="text-xs sm:text-sm font-semibold text-white hover:text-blue-400 transition-colors font-mono truncate block"
                     >
                       {contactEmail}
                     </a>
@@ -124,7 +124,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors border border-neutral-800"
+                  className="p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors border border-neutral-800 shrink-0"
                   title="Copy email to clipboard"
                   aria-label="Copy email"
                 >
@@ -138,17 +138,17 @@ export default function Contact() {
 
               {/* Phone / Contact Card */}
               <div className="surface-card p-4 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[11px] text-neutral-500 font-mono block">
                       Direct / WhatsApp
                     </span>
                     <a
                       href="tel:+94767722934"
-                      className="text-xs sm:text-sm font-semibold text-white hover:text-blue-400 transition-colors font-mono"
+                      className="text-xs sm:text-sm font-semibold text-white hover:text-blue-400 transition-colors font-mono truncate block"
                     >
                       {contactPhone}
                     </a>
@@ -157,7 +157,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={handleCopyPhone}
-                  className="p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors border border-neutral-800"
+                  className="p-2 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-neutral-400 hover:text-white transition-colors border border-neutral-800 shrink-0"
                   title="Copy phone number to clipboard"
                   aria-label="Copy phone"
                 >
@@ -176,18 +176,18 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="surface-card p-4 flex items-center justify-between gap-3 group"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 group-hover:text-white shrink-0">
                     <Github className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[11px] text-neutral-500 font-mono block">GitHub</span>
-                    <span className="text-xs sm:text-sm font-semibold text-white group-hover:text-blue-400 transition-colors font-mono">
+                    <span className="text-xs sm:text-sm font-semibold text-white group-hover:text-blue-400 transition-colors font-mono truncate block">
                       github.com/venujatech-byte
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-blue-400 transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-blue-400 transition-colors shrink-0" />
               </a>
 
               {/* LinkedIn Link Card */}
@@ -197,18 +197,18 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="surface-card p-4 flex items-center justify-between gap-3 group"
               >
-                <div className="flex items-center gap-3.5">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-blue-600/10 flex items-center justify-center text-blue-400 group-hover:text-white shrink-0">
                     <Linkedin className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[11px] text-neutral-500 font-mono block">LinkedIn</span>
-                    <span className="text-xs sm:text-sm font-semibold text-white group-hover:text-blue-400 transition-colors font-mono">
+                    <span className="text-xs sm:text-sm font-semibold text-white group-hover:text-blue-400 transition-colors font-mono truncate block">
                       linkedin.com/in/contact-venuja-silva
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-blue-400 transition-colors" />
+                <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-blue-400 transition-colors shrink-0" />
               </a>
             </div>
           </motion.div>
@@ -221,7 +221,7 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="lg:col-span-7"
           >
-            <div className="surface-card p-7 sm:p-9 md:p-11">
+            <div className="surface-card p-5 sm:p-8 md:p-11">
               <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-2">
                 Send a Direct Message
               </h3>

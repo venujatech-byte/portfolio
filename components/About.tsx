@@ -172,7 +172,7 @@ export default function About() {
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.3 }}
-                        className="mt-3 pl-8 pr-2"
+                        className="mt-3 pl-2 sm:pl-8 pr-1 sm:pr-2"
                       >
                         <div className="flex items-start gap-3">
                           <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 shrink-0 mt-0.5">

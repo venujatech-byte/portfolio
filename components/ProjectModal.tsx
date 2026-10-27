@@ -45,7 +45,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 md:p-10 overflow-y-auto">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -62,7 +62,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 24 }}
           transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl z-10 p-7 sm:p-9"
+          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl sm:rounded-3xl z-10 p-5 sm:p-7 md:p-9"
           style={{
             background: "#080808",
           }}
@@ -70,7 +70,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white transition-colors z-20"
+            className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-xl text-slate-400 hover:text-white transition-colors z-20"
             style={{ background: "rgba(255,255,255,0.07)" }}
             aria-label="Close modal"
           >
@@ -78,7 +78,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </button>
 
           {/* Header Info */}
-          <div className="flex flex-wrap items-center gap-2 mb-3 relative z-10">
+          <div className="flex flex-wrap items-center gap-2 mb-3 relative z-10 pr-10 sm:pr-0">
             <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/12 text-blue-400">
               {project.category}
             </span>
@@ -95,17 +95,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-5 relative z-10">
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight mb-4 sm:mb-5 relative z-10 pr-10 sm:pr-0">
             {project.title}
           </h3>
 
           {/* Visual Showcase — aspect-ratio prevents top/bottom letterbox gaps */}
           <div
-            className="relative w-full rounded-2xl overflow-hidden mb-6 z-10"
-            style={{
-              aspectRatio: "16/7",
-              background: "#050505",
-            }}
+            className="relative w-full aspect-video sm:aspect-[16/7] rounded-2xl overflow-hidden mb-6 z-10 bg-[#050505]"
           >
             <Image
               src={project.image}
@@ -118,7 +114,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           </div>
 
           {/* Action Links Bar */}
-          <div className="flex flex-wrap items-center gap-3 pb-6 mb-6 relative z-10">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pb-6 mb-6 relative z-10 border-b border-neutral-900">
             {project.links.map((link) => {
               if (link.type === "details") return null;
               return (
@@ -127,7 +123,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all hover:scale-105 active:scale-95 ${
+                  className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all hover:scale-105 active:scale-95 ${
                     link.primary
                       ? "text-white bg-blue-600 hover:bg-blue-500"
                       : "text-slate-300 hover:text-white"
@@ -147,7 +143,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             })}
             <Link
               href={`/projects/${project.slug}`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors ml-auto"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors w-full sm:w-auto sm:ml-auto justify-center"
               style={{ background: "rgba(37,99,235,0.1)" }}
             >
               Open dedicated page

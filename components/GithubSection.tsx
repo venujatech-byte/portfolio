@@ -86,7 +86,7 @@ export default function GithubSection() {
   return (
     <section className="py-24 md:py-32 relative bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="surface-card p-8 sm:p-12 md:p-16 relative overflow-hidden">
+        <div className="surface-card p-5 sm:p-10 md:p-16 relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
             <div className="lg:col-span-8">
               <div className="flex items-center gap-3 mb-4">
@@ -107,7 +107,7 @@ export default function GithubSection() {
                 href="https://github.com/venujatech-byte"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-full px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs tracking-[0.16em] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl shadow-blue-600/25"
+                className="w-full sm:w-auto justify-center group inline-flex items-center gap-2 rounded-full px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs tracking-[0.16em] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl shadow-blue-600/25"
               >
                 <Github className="w-4 h-4" />
                 Explore My GitHub
@@ -128,7 +128,7 @@ export default function GithubSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="p-6 rounded-2xl bg-neutral-950/80 hover:bg-neutral-900 border border-neutral-900 hover:border-neutral-800 transition-all duration-300 group flex flex-col justify-between"
+                className="p-4 sm:p-6 rounded-2xl bg-neutral-950/80 hover:bg-neutral-900 border border-neutral-900 hover:border-neutral-800 transition-all duration-300 group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">

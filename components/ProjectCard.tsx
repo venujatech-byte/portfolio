@@ -30,7 +30,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
         transition={{ duration: 0.45 }}
         className="w-full surface-card rounded-3xl overflow-hidden relative group mb-12"
       >
-        <div className="relative z-10 p-8 sm:p-10 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div className="relative z-10 p-5 sm:p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Details & Actions */}
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
@@ -51,17 +51,17 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
               </div>
 
               {/* Title */}
-              <h3 className="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3 group-hover:text-blue-400 transition-colors duration-300">
+              <h3 className="text-xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-3 group-hover:text-blue-400 transition-colors duration-300">
                 {project.title}
               </h3>
 
               {/* Description */}
-              <p className="text-neutral-300 text-sm sm:text-base leading-relaxed mb-6">
+              <p className="text-neutral-300 text-xs sm:text-sm md:text-base leading-relaxed mb-6">
                 {project.shortDescription}
               </p>
 
               {/* Role Responsibilities Highlight */}
-              <div className="p-4 rounded-xl mb-6 text-xs text-neutral-300 space-y-1.5 bg-neutral-950 border border-neutral-900">
+              <div className="p-3.5 sm:p-4 rounded-xl mb-6 text-xs text-neutral-300 space-y-1.5 bg-neutral-950 border border-neutral-900">
                 <div className="font-semibold text-blue-400 flex items-center gap-1.5 mb-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
                   Key Responsibilities as Team Leader
@@ -73,9 +73,9 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
               </div>
 
               {/* Technology Badges */}
-              <div className="flex flex-wrap gap-2 mb-8">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-6 sm:mb-8">
                 {project.technologies.map((tech) => (
-                  <span key={tech} className="chip">
+                  <span key={tech} className="chip text-xs">
                     {tech}
                   </span>
                 ))}
@@ -83,7 +83,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
               <a
                 href="https://vendly-lk.vercel.app"
                 target="_blank"
@@ -113,7 +113,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
               </a>
               <button
                 onClick={() => onSelect(project)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors ml-auto py-2"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors w-full sm:w-auto sm:ml-auto justify-center sm:justify-start py-2"
               >
                 Architecture &amp; Details
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -185,11 +185,11 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
         </div>
 
         {/* Content */}
-        <div className="p-6">
+        <div className="p-5 sm:p-6">
           {/* Title */}
           <h3
             onClick={() => onSelect(project)}
-            className="text-lg font-bold text-white tracking-tight mb-2 cursor-pointer group-hover:text-blue-400 transition-colors"
+            className="text-base sm:text-lg font-bold text-white tracking-tight mb-2 cursor-pointer group-hover:text-blue-400 transition-colors"
           >
             {project.title}
           </h3>
@@ -216,7 +216,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
       </div>
 
       {/* Action Footer */}
-      <div className="p-6 pt-0 flex items-center justify-between gap-2 border-t border-neutral-900/60 mt-auto">
+      <div className="p-5 sm:p-6 pt-0 flex items-center justify-between gap-2 border-t border-neutral-900/60 mt-auto">
         <button
           onClick={() => onSelect(project)}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors pt-4"
