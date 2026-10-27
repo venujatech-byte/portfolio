@@ -64,17 +64,18 @@ export default function Skills() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
+              whileHover={{ y: -6, transition: { duration: 0.25 } }}
               transition={{ duration: 0.5, delay: index * 0.08 }}
-              className="surface-card p-5 sm:p-8 flex flex-col justify-between"
+              className="surface-card p-5 sm:p-8 flex flex-col justify-between group hover:border-blue-600/30 transition-colors"
             >
               <div>
                 {/* Category Header */}
                 <div className="flex items-center gap-3.5 mb-3.5">
-                  <div className="p-2.5 rounded-xl bg-neutral-900 border border-neutral-800">
+                  <div className="p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 group-hover:border-blue-600/40 group-hover:scale-105 group-hover:rotate-3 transition-all duration-300">
                     {getIcon(category.icon)}
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-white tracking-tight">
+                    <h3 className="text-base font-bold text-white tracking-tight group-hover:text-blue-400 transition-colors">
                       {category.name}
                     </h3>
                   </div>
@@ -87,16 +88,18 @@ export default function Skills() {
                 {/* Skill Chips */}
                 <div className="flex flex-wrap gap-2">
                   {category.skills.map((skill) => (
-                    <span
+                    <motion.span
                       key={skill.name}
-                      className={`chip ${
+                      whileHover={{ scale: 1.06, y: -1 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                      className={`chip cursor-default ${
                         skill.highlight
-                          ? "border-blue-600/40 text-blue-300 font-semibold"
+                          ? "border-blue-600/40 text-blue-300 font-semibold shadow-sm shadow-blue-500/10"
                           : ""
                       }`}
                     >
                       {skill.name}
-                    </span>
+                    </motion.span>
                   ))}
                 </div>
               </div>

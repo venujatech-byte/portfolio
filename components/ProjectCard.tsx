@@ -27,8 +27,9 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
         initial={{ opacity: 0, y: 24 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.97 }}
+        whileHover={{ y: -4, transition: { duration: 0.25 } }}
         transition={{ duration: 0.45 }}
-        className="w-full surface-card rounded-3xl overflow-hidden relative group mb-12"
+        className="w-full surface-card rounded-3xl overflow-hidden relative group mb-12 hover:border-blue-600/30 transition-colors"
       >
         <div className="relative z-10 p-5 sm:p-8 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column: Details & Actions */}
@@ -160,8 +161,9 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
+      whileHover={{ y: -6, transition: { duration: 0.25 } }}
       transition={{ duration: 0.35 }}
-      className="surface-card rounded-2xl overflow-hidden flex flex-col justify-between group"
+      className="surface-card rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-blue-600/30 transition-colors"
     >
       <div>
         {/* Project Visual Container */}

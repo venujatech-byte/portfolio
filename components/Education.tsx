@@ -106,8 +106,9 @@ export default function Education() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
+            whileHover={{ y: -4, transition: { duration: 0.25 } }}
             transition={{ duration: 0.5 }}
-            className="surface-card p-5 sm:p-7 md:p-9 flex flex-col justify-between"
+            className="surface-card p-5 sm:p-7 md:p-9 flex flex-col justify-between hover:border-blue-600/30 transition-colors"
           >
             <div>
               <div className="flex items-center justify-between gap-4 mb-4">
@@ -141,8 +142,9 @@ export default function Education() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
+            whileHover={{ y: -4, transition: { duration: 0.25 } }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="surface-card p-5 sm:p-7 md:p-9 flex flex-col justify-between"
+            className="surface-card p-5 sm:p-7 md:p-9 flex flex-col justify-between hover:border-blue-600/30 transition-colors"
           >
             <div>
               <div className="flex items-center justify-between gap-4 mb-4">
@@ -298,11 +300,12 @@ export default function Education() {
                   initial={{ opacity: 0, y: 15 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
+                  whileHover={{ y: -6, transition: { duration: 0.25 } }}
                   transition={{ duration: 0.4, delay: i * 0.06 }}
-                  className="surface-card p-5 flex flex-col justify-between"
+                  className="surface-card p-5 flex flex-col justify-between group hover:border-blue-600/30 transition-colors"
                 >
                   <div>
-                    <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-3">
+                    <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center mb-3 group-hover:scale-110 group-hover:rotate-6 group-hover:border-blue-600/40 transition-all duration-300">
                       <Icon className="w-4 h-4 text-blue-400" />
                     </div>
                     <h4 className="text-sm font-bold text-white mb-1">{activity.title}</h4>

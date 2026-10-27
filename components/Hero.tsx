@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { motion, type Variants } from "framer-motion";
 import {
   ArrowUpRight,
   ArrowDown,
@@ -11,6 +12,26 @@ import {
   Bot,
 } from "lucide-react";
 import { Github, Linkedin } from "@/components/BrandIcons";
+
+const containerVariants: Variants = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 24 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" },
+  },
+};
 
 export default function Hero() {
   const domains = [
@@ -26,8 +47,13 @@ export default function Hero() {
       id="hero"
       className="relative overflow-hidden bg-black lg:flex lg:min-h-[100svh] lg:items-center"
     >
-      {/* Background / Left Side Hero Portrait — Layout matching Pahan Jayasinghe's site */}
-      <div className="relative w-full pt-20 lg:absolute lg:inset-0 lg:pt-0 pointer-events-none">
+      {/* Background / Left Side Hero Portrait with Fade & Scale Animation */}
+      <motion.div
+        initial={{ opacity: 0, scale: 1.05 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        className="relative w-full pt-20 lg:absolute lg:inset-0 lg:pt-0 pointer-events-none"
+      >
         {/* Desktop View: Full-bleed image across background, left-aligned, right side pure black */}
         <div className="hidden lg:block relative w-full h-full">
           <Image
@@ -51,97 +77,141 @@ export default function Hero() {
             sizes="(max-width: 1023px) 100vw, 0px"
           />
         </div>
-      </div>
+      </motion.div>
 
-      {/* Hero Content Container */}
+      {/* Hero Content Container with Staggered Entrance */}
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 pt-6 sm:pt-10 pb-16 sm:pb-20 md:px-10 lg:py-32">
-        <div className="lg:ml-[50%] lg:pl-6 xl:ml-[48%] xl:pl-10">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="lg:ml-[50%] lg:pl-6 xl:ml-[48%] xl:pl-10"
+        >
           {/* Eyebrow */}
-          <div className="flex items-center gap-3">
-            <span className="rule-accent" />
+          <motion.div variants={itemVariants} className="flex items-center gap-3">
+            <motion.span
+              initial={{ width: 0 }}
+              animate={{ width: "2rem" }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="rule-accent"
+            />
             <span className="eyebrow">Venuja Silva</span>
-          </div>
+          </motion.div>
 
           {/* Headline */}
-          <h1 className="mt-4 sm:mt-6 text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.08]">
+          <motion.h1
+            variants={itemVariants}
+            className="mt-4 sm:mt-6 text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.08]"
+          >
             Hi, I&apos;m Venuja Silva.
-          </h1>
+          </motion.h1>
 
           {/* Subtitle */}
-          <p className="text-neutral-300 font-mono text-xs sm:text-sm tracking-wide mt-4 sm:mt-6 leading-relaxed">
+          <motion.p
+            variants={itemVariants}
+            className="text-neutral-300 font-mono text-xs sm:text-sm tracking-wide mt-4 sm:mt-6 leading-relaxed"
+          >
             Team Leader &amp; Full-Stack Engineer @ Vendly.lk
             <span className="text-blue-500 mx-2 hidden sm:inline">|</span>
             <br className="sm:hidden" />
             IoT &amp; Systems Developer
-          </p>
+          </motion.p>
 
           {/* Bio text */}
-          <p className="text-neutral-400 mt-4 sm:mt-6 max-w-xl text-xs sm:text-sm md:text-base leading-relaxed">
+          <motion.p
+            variants={itemVariants}
+            className="text-neutral-400 mt-4 sm:mt-6 max-w-xl text-xs sm:text-sm md:text-base leading-relaxed"
+          >
             Building intelligent software, connected hardware systems, and practical digital solutions.
             Specialized in component-driven web platforms, low-level ESP32 firmware, and developer automation.
-          </p>
+          </motion.p>
 
           {/* Pill CTA Buttons & Socials */}
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3">
-            <a
+          <motion.div
+            variants={itemVariants}
+            className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3"
+          >
+            <motion.a
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.98 }}
               href="#projects"
-              className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-500 text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase group inline-flex items-center gap-2 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl shadow-blue-600/25"
+              className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-500 text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase group inline-flex items-center gap-2 transition-all duration-300 shadow-lg shadow-blue-600/25"
             >
               Explore My Work
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a
+            </motion.a>
+            <motion.a
+              whileHover={{ scale: 1.03, y: -2 }}
+              whileTap={{ scale: 0.98 }}
               href="#contact"
               className="w-full sm:w-auto justify-center border border-neutral-800 hover:border-blue-600 hover:bg-blue-600/10 text-neutral-200 hover:text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase inline-flex items-center gap-2 transition-all duration-300"
             >
               Let&apos;s Connect
-            </a>
+            </motion.a>
 
             {/* Social Icons */}
             <div className="flex items-center justify-center w-full sm:w-auto gap-2 pt-1 sm:pt-0 sm:pl-2">
-              <a
+              <motion.a
+                whileHover={{ scale: 1.15, rotate: 6 }}
+                whileTap={{ scale: 0.92 }}
                 href="https://github.com/venujatech-byte"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-all hover:scale-105"
+                className="p-3 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-blue-600/50 transition-colors"
                 aria-label="Venuja Silva GitHub"
               >
                 <Github className="w-4 h-4" />
-              </a>
-              <a
+              </motion.a>
+              <motion.a
+                whileHover={{ scale: 1.15, rotate: -6 }}
+                whileTap={{ scale: 0.92 }}
                 href="https://www.linkedin.com/in/contact-venuja-silva"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-3 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-all hover:scale-105"
+                className="p-3 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-blue-600/50 transition-colors"
                 aria-label="Venuja Silva LinkedIn"
               >
                 <Linkedin className="w-4 h-4" />
-              </a>
+              </motion.a>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Technology Domains Chip Strip */}
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-2">
+          {/* Technology Domains Chip Strip with Individual Stagger & Hover Bounce */}
+          <motion.div
+            variants={itemVariants}
+            className="mt-8 sm:mt-10 flex flex-wrap items-center gap-2"
+          >
             {domains.map((domain) => {
               const IconComponent = domain.icon;
               return (
-                <span key={domain.label} className="chip gap-2 text-xs">
+                <motion.span
+                  key={domain.label}
+                  whileHover={{ scale: 1.07, y: -2 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                  className="chip gap-2 text-xs cursor-default"
+                >
                   <IconComponent className={`w-3.5 h-3.5 ${domain.color}`} />
                   <span>{domain.label}</span>
-                </span>
+                </motion.span>
               );
             })}
-          </div>
+          </motion.div>
 
           {/* Scroll to explore */}
-          <a
+          <motion.a
+            variants={itemVariants}
             href="#about"
-            className="text-neutral-500 hover:text-neutral-300 mt-10 sm:mt-12 inline-flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase transition-colors"
+            className="text-neutral-500 hover:text-neutral-300 mt-10 sm:mt-12 inline-flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase transition-colors group"
           >
-            Scroll to explore
-            <ArrowDown className="w-3.5 h-3.5 motion-safe:animate-bounce text-blue-500" />
-          </a>
-        </div>
+            <span>Scroll to explore</span>
+            <motion.div
+              animate={{ y: [0, 5, 0] }}
+              transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+            >
+              <ArrowDown className="w-3.5 h-3.5 text-blue-500 group-hover:text-blue-400" />
+            </motion.div>
+          </motion.a>
+        </motion.div>
       </div>
     </section>
   );

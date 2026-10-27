@@ -124,8 +124,9 @@ export default function Experience() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
+              whileHover={{ y: -4, transition: { duration: 0.25 } }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="surface-card p-5 sm:p-8 md:p-11"
+              className="surface-card p-5 sm:p-8 md:p-11 hover:border-blue-600/30 transition-colors"
             >
               <div className="grid gap-8 md:grid-cols-12 md:gap-12">
                 {/* Left Column: Role Details */}

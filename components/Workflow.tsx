@@ -160,20 +160,21 @@ export default function Workflow() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
+                  whileHover={{ y: -6, transition: { duration: 0.25 } }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="surface-card p-5 flex flex-col justify-between"
+                  className="surface-card p-5 flex flex-col justify-between group hover:border-blue-600/40 transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="p-2 rounded-lg bg-neutral-900 border border-neutral-800">
+                      <div className="p-2 rounded-lg bg-neutral-900 border border-neutral-800 group-hover:border-blue-600/40 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
                         <IconComponent className={`w-4 h-4 ${step.color}`} />
                       </div>
-                      <span className="text-xs font-mono font-bold text-neutral-600">
+                      <span className="text-xs font-mono font-bold text-neutral-600 group-hover:text-blue-500 transition-colors">
                         {step.num}
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-bold text-white mb-1">
+                    <h4 className="text-sm font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">
                       {step.title}
                     </h4>
                     <span className="chip py-0 px-2 text-[10px] mb-3 inline-block">
@@ -214,20 +215,21 @@ export default function Workflow() {
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
+                  whileHover={{ y: -6, transition: { duration: 0.25 } }}
                   transition={{ duration: 0.4, delay: idx * 0.08 }}
-                  className="surface-card p-5 flex flex-col justify-between"
+                  className="surface-card p-5 flex flex-col justify-between group hover:border-emerald-500/40 transition-colors"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <div className="p-2 rounded-lg bg-neutral-900 border border-neutral-800">
+                      <div className="p-2 rounded-lg bg-neutral-900 border border-neutral-800 group-hover:border-emerald-500/40 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
                         <IconComponent className="w-4 h-4 text-emerald-400" />
                       </div>
-                      <span className="text-xs font-mono font-bold text-neutral-600">
+                      <span className="text-xs font-mono font-bold text-neutral-600 group-hover:text-emerald-400 transition-colors">
                         {step.num}
                       </span>
                     </div>
 
-                    <h4 className="text-sm font-bold text-white mb-1">
+                    <h4 className="text-sm font-bold text-white mb-1 group-hover:text-emerald-400 transition-colors">
                       {step.title}
                     </h4>
                     <span className="chip py-0 px-2 text-[10px] mb-3 inline-block">

@@ -104,9 +104,9 @@ export default function Contact() {
             {/* Direct Contact Cards */}
             <div className="space-y-3">
               {/* Email Card with Copy button */}
-              <div className="surface-card p-4 flex items-center justify-between gap-3">
+              <div className="surface-card p-4 flex items-center justify-between gap-3 hover:border-blue-600/40 transition-colors group">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -137,9 +137,9 @@ export default function Contact() {
               </div>
 
               {/* Phone / Contact Card */}
-              <div className="surface-card p-4 flex items-center justify-between gap-3">
+              <div className="surface-card p-4 flex items-center justify-between gap-3 hover:border-blue-600/40 transition-colors group">
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-400 shrink-0 group-hover:scale-105 transition-transform">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -174,10 +174,10 @@ export default function Contact() {
                 href={gitHubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="surface-card p-4 flex items-center justify-between gap-3 group"
+                className="surface-card p-4 flex items-center justify-between gap-3 group hover:border-blue-600/40 transition-colors"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 group-hover:text-white shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-neutral-400 group-hover:text-white group-hover:border-blue-600/40 group-hover:scale-105 transition-all shrink-0">
                     <Github className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -187,7 +187,7 @@ export default function Contact() {
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-blue-400 transition-colors shrink-0" />
+                <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-blue-400 transition-colors shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
 
               {/* LinkedIn Link Card */}
@@ -195,10 +195,10 @@ export default function Contact() {
                 href={linkedInUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="surface-card p-4 flex items-center justify-between gap-3 group"
+                className="surface-card p-4 flex items-center justify-between gap-3 group hover:border-blue-600/40 transition-colors"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-blue-600/10 flex items-center justify-center text-blue-400 group-hover:text-white shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-blue-600/10 flex items-center justify-center text-blue-400 group-hover:text-white group-hover:bg-blue-600/20 group-hover:scale-105 transition-all shrink-0">
                     <Linkedin className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
@@ -208,7 +208,7 @@ export default function Contact() {
                     </span>
                   </div>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-blue-400 transition-colors shrink-0" />
+                <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-blue-400 transition-colors shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
             </div>
           </motion.div>
@@ -304,10 +304,12 @@ export default function Contact() {
                     />
                   </div>
 
-                  <button
+                  <motion.button
+                    whileHover={{ scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs tracking-[0.16em] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl shadow-blue-600/25 disabled:opacity-50"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs tracking-[0.16em] uppercase transition-all duration-300 hover:shadow-xl shadow-blue-600/25 disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <span>Sending Message...</span>
@@ -317,7 +319,7 @@ export default function Contact() {
                         <Send className="w-3.5 h-3.5" />
                       </>
                     )}
-                  </button>
+                  </motion.button>
 
                   <p className="text-[11px] text-neutral-600 text-center pt-2 font-mono">
                     * Direct transmission ready for EmailJS or Formspree integration.

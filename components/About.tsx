@@ -117,10 +117,15 @@ export default function About() {
               <p className="eyebrow mb-4">Core Focus Areas</p>
               <div className="flex flex-wrap gap-2">
                 {focusChips.map((chip) => (
-                  <span key={chip} className="chip">
+                  <motion.span
+                    key={chip}
+                    whileHover={{ scale: 1.06, y: -1 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                    className="chip cursor-default"
+                  >
                     <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 mr-2 shrink-0" />
                     {chip}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </div>

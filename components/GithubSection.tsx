@@ -127,8 +127,9 @@ export default function GithubSection() {
                 initial={{ opacity: 0, y: 15 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
+                whileHover={{ y: -5, transition: { duration: 0.25 } }}
                 transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="p-4 sm:p-6 rounded-2xl bg-neutral-950/80 hover:bg-neutral-900 border border-neutral-900 hover:border-neutral-800 transition-all duration-300 group flex flex-col justify-between"
+                className="p-4 sm:p-6 rounded-2xl bg-neutral-950/80 hover:bg-neutral-900 border border-neutral-900 hover:border-blue-600/40 transition-all duration-300 group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
