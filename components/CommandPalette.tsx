@@ -11,8 +11,6 @@ import {
   Check,
   ExternalLink,
   X,
-  Code2,
-  Sparkles,
 } from "lucide-react";
 import { Github, Linkedin } from "@/components/BrandIcons";
 import { useLenis } from "@/components/SmoothScrollProvider";
