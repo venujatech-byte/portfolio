@@ -98,20 +98,50 @@ export default function About() {
           pinnedStageRef.current
         ) {
           const count = throughLine.length;
+
+          // Explicit initial & z-index states using autoAlpha to avoid ghosting
+          cardsRef.current.forEach((card, i) => {
+            if (!card) return;
+            if (i === 0) {
+              gsap.set(card, {
+                autoAlpha: 1,
+                y: 0,
+                scale: 1,
+                zIndex: 2,
+                pointerEvents: "auto",
+              });
+            } else {
+              gsap.set(card, {
+                autoAlpha: 0,
+                y: 24,
+                scale: 0.97,
+                zIndex: 1,
+                pointerEvents: "none",
+              });
+            }
+          });
+
+          // Pinned timeline with snap and non-overlapping autoAlpha transitions
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: stageWrapperRef.current,
               start: "top 15%",
-              end: "+=250%",
+              end: "+=260%",
               pin: pinnedStageRef.current,
               pinSpacing: true,
-              scrub: 1,
+              scrub: 0.8,
               anticipatePin: 1,
               invalidateOnRefresh: true,
+              snap: {
+                snapTo: 1 / (count - 1),
+                duration: { min: 0.15, max: 0.35 },
+                ease: "power1.inOut",
+              },
               onUpdate: (self) => {
+                // Sync active index at the exact midpoint so cards are fully visible
                 const idx = Math.min(
                   count - 1,
-                  Math.floor(self.progress * count)
+                  Math.max(0, Math.round(self.progress * (count - 1)))
                 );
                 setActivePillarIndex(idx);
                 if (progressFillRef.current) {
@@ -123,45 +153,41 @@ export default function About() {
             },
           });
 
-          // Stack transition choreography across 5 pillars
-          cardsRef.current.forEach((card, i) => {
-            if (!card) return;
-            if (i === 0) {
-              gsap.set(card, { opacity: 1, y: 0, scale: 1, pointerEvents: "auto" });
-            } else {
-              gsap.set(card, { opacity: 0, y: 50, scale: 0.95, pointerEvents: "none" });
-            }
-          });
-
-          // Create cross-fade transitions for pillars 1 through 4
+          // Build non-overlapping dwell + transition steps
+          // Total timeline length: (count - 1) * 1.0 unit
           for (let i = 0; i < count - 1; i++) {
             const currentCard = cardsRef.current[i];
             const nextCard = cardsRef.current[i + 1];
 
             if (currentCard && nextCard) {
-              const stepTime = i * (1 / (count - 1));
+              const slotStart = i * 1.0;
+              const fadeOutStart = slotStart + 0.65; // 65% dwell time at 100% opacity
+              const fadeInStart = slotStart + 0.78;
+
               tl.to(
                 currentCard,
                 {
-                  opacity: 0,
-                  y: -40,
-                  scale: 0.94,
+                  autoAlpha: 0,
+                  y: -24,
+                  scale: 0.95,
+                  zIndex: 1,
                   pointerEvents: "none",
-                  duration: 0.45,
-                  ease: "power2.inOut",
+                  duration: 0.22,
+                  ease: "power2.in",
                 },
-                stepTime
+                fadeOutStart
               ).to(
                 nextCard,
                 {
-                  opacity: 1,
+                  autoAlpha: 1,
                   y: 0,
                   scale: 1,
+                  zIndex: 2,
                   pointerEvents: "auto",
-                  duration: 0.45,
-                  ease: "power2.inOut",
+                  duration: 0.22,
+                  ease: "power2.out",
                 },
-                stepTime + 0.1
+                fadeInStart
               );
             }
           }
