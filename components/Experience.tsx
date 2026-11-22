@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import {
   CheckCircle2,
   Calendar,
@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Github } from "@/components/BrandIcons";
+import SpotlightCard from "@/components/motion/SpotlightCard";
 
 export default function Experience() {
   const experiences = [
@@ -126,9 +127,12 @@ export default function Experience() {
               viewport={{ once: true, margin: "-40px" }}
               whileHover={{ y: -4, transition: { duration: 0.25 } }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="surface-card p-5 sm:p-8 md:p-11 hover:border-blue-600/30 transition-colors"
             >
-              <div className="grid gap-8 md:grid-cols-12 md:gap-12">
+              <SpotlightCard
+                className="p-5 sm:p-8 md:p-11 hover:border-blue-600/30 transition-all duration-300"
+                spotlightColor="rgba(37, 99, 235, 0.14)"
+              >
+                <div className="grid gap-8 md:grid-cols-12 md:gap-12">
                 {/* Left Column: Role Details */}
                 <div className="md:col-span-4 flex flex-col justify-between">
                   <div>
@@ -204,7 +208,7 @@ export default function Experience() {
                     </div>
                   )}
                 </div>
-              </div>
+              </SpotlightCard>
             </motion.article>
           ))}
         </div>
