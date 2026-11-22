@@ -28,22 +28,29 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+      if (window.scrollY < 200) {
+        setActiveSection("");
+      }
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // IntersectionObserver to track active section for gliding pill
+  // IntersectionObserver to track active section for gliding indicator
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 200) {
+          setActiveSection("");
+          return;
+        }
         const visibleSection = entries.find((entry) => entry.isIntersecting);
         if (visibleSection) {
           setActiveSection(visibleSection.target.id);
         }
       },
       {
-        rootMargin: "-20% 0px -60% 0px",
+        rootMargin: "-25% 0px -50% 0px",
         threshold: 0,
       }
     );
@@ -71,7 +78,7 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "glass-nav py-3.5 shadow-lg shadow-black/40"
+            ? "glass-nav py-3.5 shadow-lg shadow-black/40 border-b border-neutral-900/60"
             : "bg-transparent py-5"
         }`}
       >
@@ -91,11 +98,10 @@ export default function Navbar() {
               <span className="font-bold text-sm sm:text-base tracking-[0.18em] uppercase text-white">
                 Venuja<span className="text-blue-600">.</span>
               </span>
-              <span className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse ml-1" />
             </Link>
 
-            {/* Desktop Navigation Links with Gliding Active Pill */}
-            <nav className="hidden lg:flex items-center gap-1.5 p-1 rounded-full border border-neutral-900/60 bg-neutral-950/40 backdrop-blur-md">
+            {/* Desktop Navigation Links with Gliding Active Line Indicator */}
+            <nav className="hidden lg:flex items-center gap-7">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -103,24 +109,24 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     onClick={(e) => handleNavClick(e, link.href, link.id)}
-                    className={`relative px-3.5 py-1.5 text-[0.72rem] font-medium tracking-[0.16em] uppercase transition-colors rounded-full ${
+                    className={`relative py-1 text-[0.72rem] font-medium tracking-[0.16em] uppercase transition-colors ${
                       isActive
                         ? "text-white"
-                        : "text-neutral-400 hover:text-neutral-200"
+                        : "text-neutral-400 hover:text-white"
                     }`}
                   >
+                    <span>{link.name}</span>
                     {isActive && (
                       <motion.span
-                        layoutId="active-nav-pill"
-                        className="absolute inset-0 rounded-full bg-neutral-900 border border-neutral-800 -z-10 shadow-sm shadow-blue-500/10"
+                        layoutId="active-nav-line"
+                        className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-blue-600 rounded-full shadow-sm shadow-blue-500/50"
                         transition={{
                           type: "spring",
-                          stiffness: 380,
-                          damping: 30,
+                          stiffness: 400,
+                          damping: 32,
                         }}
                       />
                     )}
-                    <span className="relative z-10">{link.name}</span>
                   </a>
                 );
               })}
@@ -132,7 +138,7 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-800/80 bg-neutral-950/60 hover:bg-neutral-900 hover:border-neutral-700 text-xs text-neutral-400 hover:text-white transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-800 bg-neutral-950/80 hover:bg-neutral-900 hover:border-neutral-700 text-xs text-neutral-400 hover:text-white transition-all cursor-pointer"
                 aria-label="Search and command palette (Cmd+K)"
               >
                 <Search className="w-3.5 h-3.5 text-neutral-500" />
