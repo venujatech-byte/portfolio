@@ -14,11 +14,39 @@ import {
 } from "lucide-react";
 import SpotlightCard from "@/components/motion/SpotlightCard";
 import { useFilter } from "@/components/FilterContext";
-import { useLenis } from "@/components/SmoothScrollProvider";
+import { useScrollEngine } from "@/components/motion/SmoothScrollEngine";
+
+export function normalizeSkillKeyword(skillName: string): string {
+  if (skillName.startsWith("Rust")) return "Rust";
+  if (skillName.startsWith("Python")) return "Python";
+  if (skillName.startsWith("C++")) return "C++";
+  if (skillName.startsWith("TypeScript")) return "TypeScript";
+  if (skillName.startsWith("JavaScript")) return "JavaScript";
+  if (skillName.startsWith("React Native")) return "React Native";
+  if (skillName.startsWith("React")) return "React";
+  if (skillName.startsWith("Next.js")) return "Next.js";
+  if (skillName.startsWith("ESP32")) return "ESP32";
+  if (skillName.startsWith("ESP8266")) return "ESP8266";
+  if (skillName.startsWith("Arduino")) return "Arduino";
+  if (skillName.startsWith("Linux")) return "Linux";
+  if (skillName.startsWith("Firebase")) return "Firebase";
+  if (skillName.startsWith("Flask")) return "Flask";
+  if (skillName.startsWith("Tauri")) return "Tauri";
+  if (skillName.startsWith("MySQL")) return "MySQL";
+  if (skillName.startsWith("Amazon") || skillName.startsWith("AWS")) return "AWS";
+  if (skillName.startsWith("Tailwind")) return "Tailwind";
+  if (skillName.startsWith("HTML") || skillName.startsWith("CSS")) return "HTML";
+  if (skillName.startsWith("Figma")) return "Figma";
+  if (skillName.startsWith("Notion")) return "Notion";
+  if (skillName.startsWith("Git")) return "Git";
+  if (skillName.startsWith("ADB")) return "ADB";
+  if (skillName.startsWith("Team Leadership")) return "Leadership";
+  return skillName.replace(/\s*\([^)]*\)/g, "").trim();
+}
 
 export default function Skills() {
   const { selectedSkill, setSelectedSkill } = useFilter();
-  const { scrollTo } = useLenis();
+  const { scrollTo } = useScrollEngine();
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
@@ -60,22 +88,8 @@ export default function Skills() {
   };
 
   const handleSkillClick = (skillName: string) => {
-    // Extract base keyword (e.g., "Rust (Systems & GUI)" -> "Rust", "Flask (Python)" -> "Python" or "Flask")
-    let keyword = skillName;
-    if (skillName.startsWith("Rust")) keyword = "Rust";
-    else if (skillName.startsWith("Python")) keyword = "Python";
-    else if (skillName.startsWith("React Native")) keyword = "React Native";
-    else if (skillName.startsWith("React")) keyword = "React";
-    else if (skillName.startsWith("Next.js")) keyword = "Next.js";
-    else if (skillName.startsWith("ESP32")) keyword = "ESP32";
-    else if (skillName.startsWith("Linux")) keyword = "Linux";
-    else if (skillName.startsWith("Firebase")) keyword = "Firebase";
-    else if (skillName.startsWith("Flask")) keyword = "Flask";
-    else if (skillName.startsWith("Tauri")) keyword = "Tauri";
-    else if (skillName.startsWith("MySQL")) keyword = "MySQL";
-    else if (skillName.startsWith("AWS")) keyword = "AWS";
-
-    if (selectedSkill === keyword) {
+    const keyword = normalizeSkillKeyword(skillName);
+    if (selectedSkill?.toLowerCase() === keyword.toLowerCase()) {
       setSelectedSkill(null);
     } else {
       setSelectedSkill(keyword);
@@ -149,38 +163,38 @@ export default function Skills() {
                       {category.description}
                     </p>
 
-                    {/* Interactive Skill Chips */}
+                    {/* Interactive Skill Chips rendered as reliable, accessible buttons */}
                     <div className="flex flex-wrap gap-2">
                       {category.skills.map((skill) => {
+                        const keyword = normalizeSkillKeyword(skill.name);
                         const isMatchActive =
-                          selectedSkill &&
-                          (skill.name.toLowerCase().includes(selectedSkill.toLowerCase()) ||
-                            selectedSkill.toLowerCase().includes(skill.name.toLowerCase()));
+                          selectedSkill?.toLowerCase() === keyword.toLowerCase();
 
                         return (
-                          <motion.button
+                          <button
                             type="button"
                             key={skill.name}
                             onClick={() => handleSkillClick(skill.name)}
-                            whileHover={{ scale: 1.05, y: -2 }}
-                            whileTap={{ scale: 0.96 }}
-                            transition={{ type: "spring", stiffness: 400, damping: 25 }}
-                            className={`chip cursor-pointer text-left transition-all ${
+                            aria-pressed={isMatchActive}
+                            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
                               isMatchActive
-                                ? "bg-blue-600 text-white border-blue-500 shadow-md shadow-blue-600/30"
+                                ? "bg-blue-600 text-white border border-blue-500 shadow-md shadow-blue-600/30 font-semibold"
                                 : skill.highlight
-                                ? "border-blue-600/40 text-blue-300 hover:border-blue-500/70 hover:text-white"
-                                : "hover:border-neutral-700 hover:text-neutral-200"
+                                ? "bg-neutral-900/90 text-blue-300 border border-blue-500/30 hover:border-blue-400 hover:text-white hover:bg-neutral-800"
+                                : "bg-neutral-900/60 text-neutral-300 border border-neutral-800 hover:border-neutral-700 hover:text-white hover:bg-neutral-800"
                             }`}
                             title={`Filter projects by ${skill.name}`}
                           >
                             <span>{skill.name}</span>
                             {isMatchActive && (
-                              <span className="ml-1.5 text-[10px] font-mono opacity-80">
+                              <span
+                                className="ml-1 text-[10px] font-mono opacity-90"
+                                aria-hidden="true"
+                              >
                                 ✕
                               </span>
                             )}
-                          </motion.button>
+                          </button>
                         );
                       })}
                     </div>
