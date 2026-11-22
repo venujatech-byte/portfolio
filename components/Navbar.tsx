@@ -3,10 +3,16 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Menu, X, ArrowUpRight, Search } from "lucide-react";
 import { Github, Linkedin } from "@/components/BrandIcons";
-import { useLenis } from "@/components/SmoothScrollProvider";
+import { useScrollEngine } from "@/components/motion/SmoothScrollEngine";
 import CommandPalette from "@/components/CommandPalette";
+
+if (typeof window !== "undefined") {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const navLinks = [
   { name: "About", href: "#about", id: "about" },
@@ -23,12 +29,12 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
-  const { scrollTo } = useLenis();
+  const { scrollToSection } = useScrollEngine();
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
-      if (window.scrollY < 200) {
+      if (window.scrollY < 180) {
         setActiveSection("");
       }
     };
@@ -36,31 +42,31 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // IntersectionObserver to track active section for gliding indicator
+  // GSAP ScrollTrigger to track active section across normal and pinned sections accurately
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (window.scrollY < 200) {
-          setActiveSection("");
-          return;
-        }
-        const visibleSection = entries.find((entry) => entry.isIntersecting);
-        if (visibleSection) {
-          setActiveSection(visibleSection.target.id);
-        }
-      },
-      {
-        rootMargin: "-25% 0px -50% 0px",
-        threshold: 0,
-      }
-    );
+    const triggers: ScrollTrigger[] = [];
 
     navLinks.forEach((link) => {
       const el = document.getElementById(link.id);
-      if (el) observer.observe(el);
+      if (!el) return;
+
+      const st = ScrollTrigger.create({
+        trigger: el,
+        start: "top center",
+        end: "bottom center",
+        onToggle: (self) => {
+          if (self.isActive && window.scrollY >= 180) {
+            setActiveSection(link.id);
+          }
+        },
+      });
+
+      triggers.push(st);
     });
 
-    return () => observer.disconnect();
+    return () => {
+      triggers.forEach((t) => t.kill());
+    };
   }, []);
 
   const handleNavClick = (
@@ -70,7 +76,7 @@ export default function Navbar() {
   ) => {
     e.preventDefault();
     setActiveSection(id);
-    scrollTo(href);
+    scrollToSection(href);
   };
 
   return (
@@ -90,7 +96,7 @@ export default function Navbar() {
               onClick={(e) => {
                 e.preventDefault();
                 setActiveSection("");
-                scrollTo("#hero");
+                scrollToSection("#hero");
               }}
               className="flex items-center gap-2 group focus:outline-none"
               aria-label="Venuja Silva Homepage"
@@ -132,7 +138,7 @@ export default function Navbar() {
               })}
             </nav>
 
-            {/* Right Action Icons & Command Palette Trigger */}
+            {/* Right Action Icons & Visible Cmd+K Command Palette Trigger */}
             <div className="hidden md:flex items-center gap-3">
               {/* Cmd+K Palette Trigger Hint */}
               <button
@@ -167,14 +173,17 @@ export default function Navbar() {
               >
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a
-                href="#contact"
-                onClick={(e) => handleNavClick(e, "#contact", "contact")}
-                className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-[0.72rem] font-semibold tracking-[0.14em] uppercase bg-blue-600 hover:bg-blue-500 text-white transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-blue-600/20"
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveSection("contact");
+                  scrollToSection("#contact");
+                }}
+                className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-[0.72rem] font-semibold tracking-[0.14em] uppercase bg-blue-600 hover:bg-blue-500 text-white transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-blue-600/20 cursor-pointer"
               >
                 Let&apos;s Connect
                 <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              </button>
             </div>
 
             {/* Mobile Menu & Palette Buttons */}
@@ -187,16 +196,16 @@ export default function Navbar() {
               >
                 <Search className="w-4 h-4" />
               </button>
-              <a
-                href="#contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollTo("#contact");
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveSection("contact");
+                  scrollToSection("#contact");
                 }}
-                className="px-3.5 py-1.5 rounded-full text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-white bg-blue-600"
+                className="px-3.5 py-1.5 rounded-full text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-white bg-blue-600 cursor-pointer"
               >
                 Connect
-              </a>
+              </button>
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="p-2 text-slate-300 hover:text-white rounded-lg transition-colors bg-neutral-900 border border-neutral-800"
@@ -226,7 +235,8 @@ export default function Navbar() {
                     onClick={(e) => {
                       e.preventDefault();
                       setMobileMenuOpen(false);
-                      scrollTo(link.href);
+                      setActiveSection(link.id);
+                      scrollToSection(link.href);
                     }}
                     className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors ${
                       activeSection === link.id
