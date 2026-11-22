@@ -2,11 +2,10 @@
 
 import { ArrowUp } from "lucide-react";
 import { Github, Linkedin } from "@/components/BrandIcons";
+import { useScrollEngine } from "@/components/motion/SmoothScrollEngine";
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const { scrollToSection } = useScrollEngine();
 
   const currentYear = new Date().getFullYear();
 
@@ -30,15 +29,29 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Nav Quick Links */}
+          {/* Nav Quick Links (Intercepted via Lenis smooth scroll) */}
           <div className="flex flex-wrap items-center justify-center gap-6 text-[0.72rem] font-medium tracking-[0.16em] uppercase text-neutral-400">
-            <a href="#about" className="hover:text-white transition-colors">About</a>
-            <a href="#skills" className="hover:text-white transition-colors">Skills</a>
-            <a href="#projects" className="hover:text-white transition-colors">Projects</a>
-            <a href="#experience" className="hover:text-white transition-colors">Experience</a>
-            <a href="#education" className="hover:text-white transition-colors">Education</a>
-            <a href="#workflow" className="hover:text-white transition-colors">Workflow</a>
-            <a href="#contact" className="hover:text-white transition-colors">Contact</a>
+            {[
+              { id: "#about", label: "About" },
+              { id: "#skills", label: "Skills" },
+              { id: "#projects", label: "Projects" },
+              { id: "#experience", label: "Experience" },
+              { id: "#education", label: "Education" },
+              { id: "#workflow", label: "Workflow" },
+              { id: "#contact", label: "Contact" },
+            ].map((link) => (
+              <a
+                key={link.id}
+                href={link.id}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(link.id);
+                }}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
 
           {/* Socials & Back to Top */}
@@ -62,8 +75,9 @@ export default function Footer() {
               <Linkedin className="w-4 h-4" />
             </a>
             <button
-              onClick={scrollToTop}
-              className="p-2.5 text-neutral-400 hover:text-white rounded-full bg-neutral-950 border border-neutral-900 hover:border-blue-600/50 transition-colors flex items-center gap-1.5 text-xs"
+              type="button"
+              onClick={() => scrollToSection("#hero")}
+              className="p-2.5 text-neutral-400 hover:text-white rounded-full bg-neutral-950 border border-neutral-900 hover:border-blue-600/50 transition-colors flex items-center gap-1.5 text-xs cursor-pointer"
               aria-label="Back to top"
             >
               <ArrowUp className="w-4 h-4 text-blue-500" />
