@@ -13,7 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { Github, Linkedin } from "@/components/BrandIcons";
-import { useLenis } from "@/components/SmoothScrollProvider";
+import { useScrollEngine } from "@/components/motion/SmoothScrollEngine";
 
 interface CommandPaletteProps {
   open?: boolean;
@@ -26,7 +26,7 @@ export default function CommandPalette({
 }: CommandPaletteProps) {
   const [internalOpen, setInternalOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const { scrollTo } = useLenis();
+  const { scrollToSection } = useScrollEngine();
 
   const isOpen = controlledOpen !== undefined ? controlledOpen : internalOpen;
   const setIsOpen = useCallback(
@@ -190,7 +190,7 @@ export default function CommandPalette({
                   ].map((sec) => (
                     <Command.Item
                       key={sec.id}
-                      onSelect={() => handleSelect(() => scrollTo(sec.id))}
+                      onSelect={() => handleSelect(() => scrollToSection(sec.id))}
                       className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs text-neutral-300 data-[selected=true]:bg-blue-600/15 data-[selected=true]:text-blue-400 cursor-pointer transition-colors"
                     >
                       <div className="flex items-center gap-2.5">
@@ -235,7 +235,7 @@ export default function CommandPalette({
                   ].map((proj) => (
                     <Command.Item
                       key={proj.name}
-                      onSelect={() => handleSelect(() => scrollTo("#projects"))}
+                      onSelect={() => handleSelect(() => scrollToSection("#projects"))}
                       className="flex items-center justify-between gap-3 px-3 py-2.5 rounded-xl text-xs text-neutral-300 data-[selected=true]:bg-blue-600/15 data-[selected=true]:text-blue-400 cursor-pointer transition-colors"
                     >
                       <div className="flex items-center gap-2.5">
