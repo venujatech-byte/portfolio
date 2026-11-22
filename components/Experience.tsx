@@ -208,8 +208,9 @@ export default function Experience() {
                     </div>
                   )}
                 </div>
-              </SpotlightCard>
-            </motion.article>
+              </div>
+            </SpotlightCard>
+          </motion.article>
           ))}
         </div>
       </div>
