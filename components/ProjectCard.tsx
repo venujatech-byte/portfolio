@@ -11,8 +11,6 @@ import {
   Info,
   Terminal,
   Activity,
-  Palette,
-  Check,
 } from "lucide-react";
 import { Github } from "@/components/BrandIcons";
 import { Project } from "@/data/projects";
