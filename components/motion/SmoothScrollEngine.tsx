@@ -5,7 +5,6 @@ import {
   useContext,
   useEffect,
   useRef,
-  useState,
   ReactNode,
 } from "react";
 import Lenis from "lenis";
@@ -44,7 +43,6 @@ export default function SmoothScrollEngine({
 }) {
   const lenisRef = useRef<Lenis | null>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
-  const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
 
   useEffect(() => {
     // Respect user's motion preferences
@@ -89,7 +87,6 @@ export default function SmoothScrollEngine({
     });
 
     lenisRef.current = lenis;
-    setLenisInstance(lenis);
 
     // Connect Lenis scroll events to GSAP ScrollTrigger
     const handleScroll = () => {
@@ -114,7 +111,6 @@ export default function SmoothScrollEngine({
       progressTrigger?.kill();
       lenis.destroy();
       lenisRef.current = null;
-      setLenisInstance(null);
     };
   }, []);
 
@@ -144,7 +140,9 @@ export default function SmoothScrollEngine({
         scrollTo,
         pause,
         resume,
-        lenis: lenisInstance,
+        get lenis() {
+          return lenisRef.current;
+        },
       }}
     >
       <MotionConfig reducedMotion="user">
