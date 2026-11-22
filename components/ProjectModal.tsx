@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Github } from "@/components/BrandIcons";
 import { Project } from "@/data/projects";
+import { useScrollEngine } from "@/components/motion/SmoothScrollEngine";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -24,6 +25,8 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const { pause, resume } = useScrollEngine();
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -31,16 +34,19 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
     if (project) {
       document.body.style.overflow = "hidden";
+      pause();
       window.addEventListener("keydown", handleKeyDown);
     } else {
       document.body.style.overflow = "unset";
+      resume();
     }
 
     return () => {
       document.body.style.overflow = "unset";
+      resume();
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [project, onClose]);
+  }, [project, onClose, pause, resume]);
 
   if (!project) return null;
 
