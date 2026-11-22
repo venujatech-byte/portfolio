@@ -1,16 +1,14 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, ReactNode } from "react";
 import Lenis from "lenis";
 import { MotionConfig } from "motion/react";
 
 interface LenisContextValue {
-  lenis: Lenis | null;
   scrollTo: (target: string | HTMLElement | number, options?: Record<string, unknown>) => void;
 }
 
 const LenisContext = createContext<LenisContextValue>({
-  lenis: null,
   scrollTo: () => {},
 });
 
@@ -21,7 +19,7 @@ export default function SmoothScrollProvider({
 }: {
   children: ReactNode;
 }) {
-  const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
     // Respect user's motion preferences
@@ -43,7 +41,7 @@ export default function SmoothScrollProvider({
       touchMultiplier: 2,
     });
 
-    setLenisInstance(lenis);
+    lenisRef.current = lenis;
 
     let animationFrameId: number;
     function raf(time: number) {
@@ -56,7 +54,7 @@ export default function SmoothScrollProvider({
     return () => {
       cancelAnimationFrame(animationFrameId);
       lenis.destroy();
-      setLenisInstance(null);
+      lenisRef.current = null;
     };
   }, []);
 
@@ -64,8 +62,8 @@ export default function SmoothScrollProvider({
     target: string | HTMLElement | number,
     options?: Record<string, unknown>
   ) => {
-    if (lenisInstance) {
-      lenisInstance.scrollTo(target, { offset: -80, ...options });
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -80, ...options });
     } else if (typeof target === "string" && target.startsWith("#")) {
       const element = document.querySelector(target);
       element?.scrollIntoView({ behavior: "smooth" });
@@ -73,7 +71,7 @@ export default function SmoothScrollProvider({
   };
 
   return (
-    <LenisContext.Provider value={{ lenis: lenisInstance, scrollTo }}>
+    <LenisContext.Provider value={{ scrollTo }}>
       <MotionConfig reducedMotion="user">
         {children}
       </MotionConfig>
