@@ -1,7 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import { motion, type Variants } from "framer-motion";
+import { motion, useScroll, useTransform, type Variants } from "motion/react";
 import {
   ArrowUpRight,
   ArrowDown,
@@ -12,6 +13,7 @@ import {
   Bot,
 } from "lucide-react";
 import { Github, Linkedin } from "@/components/BrandIcons";
+import MaskedTextReveal from "@/components/motion/MaskedTextReveal";
 
 const containerVariants: Variants = {
   hidden: { opacity: 0 },
@@ -34,6 +36,19 @@ const itemVariants: Variants = {
 };
 
 export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollY, scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  // Parallax shift on hero portrait as user scrolls
+  const portraitY = useTransform(scrollYProgress, [0, 1], [0, -50]);
+  const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+
+  // Fade out "Scroll to explore" indicator past 80px scroll
+  const scrollIndicatorOpacity = useTransform(scrollY, [0, 80], [1, 0]);
+
   const domains = [
     { label: "Web Applications", icon: Layers, color: "text-blue-400" },
     { label: "Mobile Companion", icon: Smartphone, color: "text-blue-400" },
@@ -44,15 +59,17 @@ export default function Hero() {
 
   return (
     <section
+      ref={heroRef}
       id="hero"
       className="relative overflow-hidden bg-black lg:flex lg:min-h-[100svh] lg:items-center"
     >
-      {/* Background / Left Side Hero Portrait with Fade & Scale Animation */}
+      {/* Background / Left Side Hero Portrait with Parallax and Scale */}
       <motion.div
-        initial={{ opacity: 0, scale: 1.05 }}
-        animate={{ opacity: 1, scale: 1 }}
+        style={{ y: portraitY, scale: portraitScale }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className="relative w-full pt-20 lg:absolute lg:inset-0 lg:pt-0 pointer-events-none"
+        className="relative w-full pt-20 lg:absolute lg:inset-0 lg:pt-0 pointer-events-none will-change-transform"
       >
         {/* Desktop View: Full-bleed image across background, left-aligned, right side pure black */}
         <div className="hidden lg:block relative w-full h-full">
@@ -98,24 +115,26 @@ export default function Hero() {
             <span className="eyebrow">Venuja Silva</span>
           </motion.div>
 
-          {/* Headline */}
-          <motion.h1
-            variants={itemVariants}
-            className="mt-4 sm:mt-6 text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.08]"
-          >
-            Hi, I&apos;m Venuja Silva.
-          </motion.h1>
+          {/* Masked Headline Reveal */}
+          <div className="mt-4 sm:mt-6">
+            <MaskedTextReveal delay={0.15}>
+              <h1 className="text-3xl sm:text-5xl md:text-6xl xl:text-7xl font-bold tracking-tight text-white leading-[1.08]">
+                Hi, I&apos;m Venuja Silva.
+              </h1>
+            </MaskedTextReveal>
+          </div>
 
-          {/* Subtitle */}
-          <motion.p
-            variants={itemVariants}
-            className="text-neutral-300 font-mono text-xs sm:text-sm tracking-wide mt-4 sm:mt-6 leading-relaxed"
-          >
-            Team Leader &amp; Full-Stack Engineer @ Vendly.lk
-            <span className="text-blue-500 mx-2 hidden sm:inline">|</span>
-            <br className="sm:hidden" />
-            IoT &amp; Systems Developer
-          </motion.p>
+          {/* Masked Subtitle Reveal */}
+          <div className="mt-4 sm:mt-6">
+            <MaskedTextReveal delay={0.25}>
+              <p className="text-neutral-300 font-mono text-xs sm:text-sm tracking-wide leading-relaxed">
+                Team Leader &amp; Full-Stack Engineer @ Vendly.lk
+                <span className="text-blue-500 mx-2 hidden sm:inline">|</span>
+                <br className="sm:hidden" />
+                IoT &amp; Systems Developer
+              </p>
+            </MaskedTextReveal>
+          </div>
 
           {/* Bio text */}
           <motion.p
@@ -197,20 +216,25 @@ export default function Hero() {
             })}
           </motion.div>
 
-          {/* Scroll to explore */}
-          <motion.a
+          {/* Scroll to explore (Fades out past 80px scroll) */}
+          <motion.div
             variants={itemVariants}
-            href="#about"
-            className="text-neutral-500 hover:text-neutral-300 mt-10 sm:mt-12 inline-flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase transition-colors group"
+            style={{ opacity: scrollIndicatorOpacity }}
+            className="mt-10 sm:mt-12"
           >
-            <span>Scroll to explore</span>
-            <motion.div
-              animate={{ y: [0, 5, 0] }}
-              transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+            <a
+              href="#about"
+              className="text-neutral-500 hover:text-neutral-300 inline-flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase transition-colors group"
             >
-              <ArrowDown className="w-3.5 h-3.5 text-blue-500 group-hover:text-blue-400" />
-            </motion.div>
-          </motion.a>
+              <span>Scroll to explore</span>
+              <motion.div
+                animate={{ y: [0, 5, 0] }}
+                transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+              >
+                <ArrowDown className="w-3.5 h-3.5 text-blue-500 group-hover:text-blue-400" />
+              </motion.div>
+            </a>
+          </motion.div>
         </motion.div>
       </div>
     </section>
