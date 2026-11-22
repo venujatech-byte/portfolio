@@ -23,7 +23,6 @@ import {
 import { Github } from "@/components/BrandIcons";
 import { useFilter } from "@/components/FilterContext";
 import { useScrollEngine } from "@/components/motion/SmoothScrollEngine";
-import SpotlightCard from "@/components/motion/SpotlightCard";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
