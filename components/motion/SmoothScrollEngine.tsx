@@ -21,6 +21,7 @@ export interface ScrollContextValue {
     target: string | HTMLElement | number,
     options?: Record<string, unknown>
   ) => void;
+  scrollToSection: (id: string) => void;
   pause: () => void;
   resume: () => void;
   lenis: Lenis | null;
@@ -28,6 +29,7 @@ export interface ScrollContextValue {
 
 const ScrollContext = createContext<ScrollContextValue>({
   scrollTo: () => {},
+  scrollToSection: () => {},
   pause: () => {},
   resume: () => {},
   lenis: null,
@@ -119,8 +121,18 @@ export default function SmoothScrollEngine({
     options?: Record<string, unknown>
   ) => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -80, ...options });
+      lenisRef.current.scrollTo(target, { offset: -80, duration: 1.1, ...options });
     } else if (typeof target === "string" && target.startsWith("#")) {
+      const element = document.querySelector(target);
+      element?.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
+  const scrollToSection = (id: string) => {
+    const target = id.startsWith("#") ? id : `#${id}`;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -80, duration: 1.1 });
+    } else {
       const element = document.querySelector(target);
       element?.scrollIntoView({ behavior: "smooth" });
     }
@@ -138,6 +150,7 @@ export default function SmoothScrollEngine({
     <ScrollContext.Provider
       value={{
         scrollTo,
+        scrollToSection,
         pause,
         resume,
         get lenis() {
