@@ -1,11 +1,12 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { projects, Project } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 import ProjectModal from "./ProjectModal";
-import { Layers } from "lucide-react";
+import { Layers, X } from "lucide-react";
+import { useFilter } from "@/components/FilterContext";
 
 type FilterCategory = "All" | "Web" | "Mobile" | "AI" | "IoT" | "Developer Tools";
 
@@ -21,15 +22,31 @@ const filterOptions: FilterCategory[] = [
 export default function Projects() {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>("All");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const { selectedSkill, clearSkillFilter } = useFilter();
 
   const filteredProjects = useMemo(() => {
-    if (activeFilter === "All") return projects;
-    return projects.filter((project) =>
-      project.filterCategories.includes(
-        activeFilter as "Web" | "Mobile" | "AI" | "IoT" | "Developer Tools"
-      )
-    );
-  }, [activeFilter]);
+    let result = projects;
+
+    if (activeFilter !== "All") {
+      result = result.filter((project) =>
+        project.filterCategories.includes(
+          activeFilter as "Web" | "Mobile" | "AI" | "IoT" | "Developer Tools"
+        )
+      );
+    }
+
+    if (selectedSkill) {
+      const q = selectedSkill.toLowerCase();
+      result = result.filter(
+        (project) =>
+          project.technologies.some((tech) => tech.toLowerCase().includes(q)) ||
+          project.title.toLowerCase().includes(q) ||
+          project.shortDescription.toLowerCase().includes(q)
+      );
+    }
+
+    return result;
+  }, [activeFilter, selectedSkill]);
 
   const featuredProject = filteredProjects.find((p) => p.featured);
   const regularProjects = filteredProjects.filter((p) => !p.featured);
@@ -64,7 +81,7 @@ export default function Projects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="-mx-4 px-4 sm:mx-0 sm:px-0 flex items-center justify-start sm:justify-center mb-10 sm:mb-12 overflow-x-auto pb-2 scrollbar-none"
+          className="-mx-4 px-4 sm:mx-0 sm:px-0 flex items-center justify-start sm:justify-center mb-6 overflow-x-auto pb-2 scrollbar-none"
         >
           <div className="flex items-center gap-1.5 p-1 rounded-full border border-neutral-900 bg-neutral-950/80">
             {filterOptions.map((category) => {
@@ -73,7 +90,7 @@ export default function Projects() {
                 <button
                   key={category}
                   onClick={() => setActiveFilter(category)}
-                  className={`relative px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 whitespace-nowrap ${
+                  className={`relative px-4 py-2 text-xs font-semibold rounded-full transition-all duration-200 whitespace-nowrap cursor-pointer ${
                     isActive
                       ? "text-white"
                       : "text-neutral-400 hover:text-white"
@@ -93,10 +110,39 @@ export default function Projects() {
           </div>
         </motion.div>
 
-        {/* Projects Grid with AnimatePresence */}
+        {/* Active Skill Filter Indicator Pill */}
+        <AnimatePresence>
+          {selectedSkill && (
+            <motion.div
+              initial={{ opacity: 0, y: -10, height: 0 }}
+              animate={{ opacity: 1, y: 0, height: "auto" }}
+              exit={{ opacity: 0, y: -10, height: 0 }}
+              transition={{ duration: 0.2 }}
+              className="flex items-center justify-center mb-8"
+            >
+              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-600/10 border border-blue-500/30 text-xs font-mono text-blue-300 shadow-sm shadow-blue-500/10">
+                <span>Filtered by technology:</span>
+                <span className="font-bold text-white bg-blue-600 px-2.5 py-0.5 rounded-full text-[11px]">
+                  {selectedSkill}
+                </span>
+                <button
+                  type="button"
+                  onClick={clearSkillFilter}
+                  className="inline-flex items-center gap-1 ml-1 text-neutral-400 hover:text-white transition-colors cursor-pointer"
+                  title="Clear technology filter"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Clear</span>
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Projects Grid with AnimatePresence & layout transitions */}
         <AnimatePresence mode="wait">
           <motion.div
-            key={activeFilter}
+            key={`${activeFilter}-${selectedSkill || "none"}`}
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -15 }}
@@ -124,12 +170,15 @@ export default function Projects() {
             {filteredProjects.length === 0 && (
               <div className="text-center py-16 glass-panel rounded-2xl p-8">
                 <Layers className="w-8 h-8 text-slate-500 mx-auto mb-3" />
-                <p className="text-slate-300 font-medium">No projects in this category</p>
+                <p className="text-slate-300 font-medium">No projects match the current filter</p>
                 <button
-                  onClick={() => setActiveFilter("All")}
-                  className="mt-3 text-xs text-blue-400 hover:underline"
+                  onClick={() => {
+                    setActiveFilter("All");
+                    clearSkillFilter();
+                  }}
+                  className="mt-3 text-xs text-blue-400 hover:underline cursor-pointer"
                 >
-                  Reset filters to All
+                  Reset all filters
                 </button>
               </div>
             )}
