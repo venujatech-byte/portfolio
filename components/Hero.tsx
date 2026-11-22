@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { Github, Linkedin } from "@/components/BrandIcons";
 import MaskedTextReveal from "@/components/motion/MaskedTextReveal";
+import { useScrollEngine } from "@/components/motion/SmoothScrollEngine";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -42,6 +43,7 @@ const itemVariants: Variants = {
 };
 
 export default function Hero() {
+  const { scrollTo } = useScrollEngine();
   const heroWrapperRef = useRef<HTMLElement>(null);
   const pinnedStageRef = useRef<HTMLDivElement>(null);
   const portraitContainerRef = useRef<HTMLDivElement>(null);
@@ -78,14 +80,26 @@ export default function Hero() {
               scrub: 0.8,
               anticipatePin: 1,
               invalidateOnRefresh: true,
+              snap: {
+                snapTo: [0, 0.55, 1],
+                duration: { min: 0.15, max: 0.35 },
+                ease: "power1.inOut",
+              },
+              onToggle: (self) => {
+                if (portraitContainerRef.current) {
+                  portraitContainerRef.current.style.willChange = self.isActive
+                    ? "transform"
+                    : "auto";
+                }
+              },
             },
           });
 
-          // 0% -> 35%: Hero headline + subtitle subtly scale down and fade upward; explore indicator fades out
+          // 0% -> 35%: Hero headline + subtitle scale down and fade upward cleanly via autoAlpha
           if (scrollIndicatorRef.current) {
             tl.to(
               scrollIndicatorRef.current,
-              { opacity: 0, y: -10, duration: 0.15, ease: "power1.out" },
+              { autoAlpha: 0, y: -10, duration: 0.15, ease: "power1.out" },
               0
             );
           }
@@ -94,7 +108,7 @@ export default function Hero() {
             heroContentRef.current,
             {
               y: -50,
-              opacity: 0,
+              autoAlpha: 0,
               scale: 0.96,
               duration: 0.35,
               ease: "power2.inOut",
@@ -119,9 +133,9 @@ export default function Hero() {
           if (statementRef.current) {
             tl.fromTo(
               statementRef.current,
-              { opacity: 0, y: 40, scale: 0.98 },
+              { autoAlpha: 0, y: 40, scale: 0.98 },
               {
-                opacity: 1,
+                autoAlpha: 1,
                 y: 0,
                 scale: 1,
                 duration: 0.35,
@@ -169,32 +183,19 @@ export default function Hero() {
         ref={pinnedStageRef}
         className="relative overflow-hidden w-full min-h-[100svh] flex items-center justify-center bg-black"
       >
-        {/* Background / Left Side Hero Portrait */}
+        {/* Single Responsive Hero Portrait (Eliminates redundant double <img> rendering) */}
         <div
           ref={portraitContainerRef}
-          className="relative w-full pt-20 lg:absolute lg:inset-0 lg:pt-0 pointer-events-none will-change-transform"
+          className="relative w-full aspect-[4/3] sm:aspect-video lg:aspect-auto lg:absolute lg:inset-0 pt-16 sm:pt-20 lg:pt-0 pointer-events-none"
         >
-          {/* Desktop View: Full-bleed image across background, left-aligned, right side pure black */}
-          <div className="hidden lg:block relative w-full h-full">
+          <div className="relative w-full h-full min-h-[280px] lg:min-h-0">
             <Image
               src="/images/hero-portrait-v4.png"
               alt="Portrait of Venuja Silva"
               fill
               priority
-              className="object-cover object-left"
-              sizes="(min-width: 1024px) 100vw, 0px"
-            />
-          </div>
-
-          {/* Mobile View: 16:9 aspect image showing Venuja clearly on top */}
-          <div className="block lg:hidden relative w-full aspect-video">
-            <Image
-              src="/images/hero-portrait-v4.png"
-              alt="Portrait of Venuja Silva"
-              fill
-              priority
-              className="object-cover object-[20%_center]"
-              sizes="(max-width: 1023px) 100vw, 0px"
+              sizes="100vw"
+              className="object-cover object-[20%_center] lg:object-left"
             />
           </div>
         </div>
@@ -246,28 +247,26 @@ export default function Hero() {
                 Specialized in component-driven web platforms, low-level ESP32 firmware, and developer automation.
               </motion.p>
 
-              {/* Pill CTA Buttons & Socials */}
+              {/* Pill CTA Buttons & Socials (Intercepted via Lenis smooth scroll) */}
               <motion.div
                 variants={itemVariants}
                 className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3"
               >
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  href="#projects"
-                  className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-500 text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase group inline-flex items-center gap-2 transition-all duration-300 shadow-lg shadow-blue-600/25"
+                <button
+                  type="button"
+                  onClick={() => scrollTo("#projects")}
+                  className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-500 text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase group inline-flex items-center gap-2 transition-all duration-300 shadow-lg shadow-blue-600/25 cursor-pointer"
                 >
-                  Explore My Work
+                  <span>Explore My Work</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </motion.a>
-                <motion.a
-                  whileHover={{ scale: 1.03, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  href="#contact"
-                  className="w-full sm:w-auto justify-center border border-neutral-800 hover:border-blue-600 hover:bg-blue-600/10 text-neutral-200 hover:text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase inline-flex items-center gap-2 transition-all duration-300"
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollTo("#contact")}
+                  className="w-full sm:w-auto justify-center border border-neutral-800 hover:border-blue-600 hover:bg-blue-600/10 text-neutral-200 hover:text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase inline-flex items-center gap-2 transition-all duration-300 cursor-pointer"
                 >
                   Let&apos;s Connect
-                </motion.a>
+                </button>
 
                 {/* Social Icons */}
                 <div className="flex items-center justify-center w-full sm:w-auto gap-2 pt-1 sm:pt-0 sm:pl-2">
@@ -317,14 +316,15 @@ export default function Hero() {
                 })}
               </motion.div>
 
-              {/* Scroll to explore */}
+              {/* Scroll to explore (Lenis-intercepted) */}
               <div
                 ref={scrollIndicatorRef}
                 className="mt-10 sm:mt-12"
               >
-                <a
-                  href="#about"
-                  className="text-neutral-500 hover:text-neutral-300 inline-flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase transition-colors group"
+                <button
+                  type="button"
+                  onClick={() => scrollTo("#about")}
+                  className="text-neutral-500 hover:text-neutral-300 inline-flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase transition-colors group cursor-pointer"
                 >
                   <span>Scroll to explore</span>
                   <motion.div
@@ -333,7 +333,7 @@ export default function Hero() {
                   >
                     <ArrowDown className="w-3.5 h-3.5 text-blue-500 group-hover:text-blue-400" />
                   </motion.div>
-                </a>
+                </button>
               </div>
             </motion.div>
           </div>
