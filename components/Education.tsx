@@ -142,7 +142,7 @@ export default function Education() {
         const { isDesktop } = (context.conditions ?? {}) as { isDesktop?: boolean };
 
         if (spineLineRef.current && roadmapContainerRef.current) {
-          // Animate central spine line drawing down
+          // Animate central spine line drawing down with silky weighted scrub
           gsap.fromTo(
             spineLineRef.current,
             { scaleY: 0 },
@@ -153,13 +153,13 @@ export default function Education() {
                 trigger: roadmapContainerRef.current,
                 start: "top 75%",
                 end: "bottom 85%",
-                scrub: 0.6,
+                scrub: 1.2,
               },
             }
           );
         }
 
-        // Sequential card entrance and node illumination
+        // Sequential card entrance and node illumination with gentle easing
         cardElementsRef.current.forEach((card, idx) => {
           if (!card) return;
 
@@ -170,11 +170,12 @@ export default function Education() {
             {
               opacity: 0,
               x: xOffset,
+              willChange: "transform, opacity",
             },
             {
               opacity: 1,
               x: 0,
-              duration: 0.55,
+              duration: 0.75,
               ease: "power2.out",
               scrollTrigger: {
                 trigger: card,
