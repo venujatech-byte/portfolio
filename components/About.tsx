@@ -199,7 +199,7 @@ export default function About() {
   }, [throughLine.length]);
 
   return (
-    <section id="about" className="py-24 md:py-32 relative bg-black">
+    <section id="about" className="py-20 sm:py-24 md:py-32 relative bg-black scroll-mt-20 lg:scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
@@ -369,40 +369,52 @@ export default function About() {
                 })}
               </div>
 
-              {/* Mobile View: Clean Natural Stacked Cards */}
+              {/* Mobile View: Clean Natural Stacked Cards with Fade-Up Reveals */}
               <div className="block lg:hidden space-y-4">
-                {throughLine.map((item) => {
+                {throughLine.map((item, idx) => {
                   const IconComp = item.icon;
                   return (
-                    <SpotlightCard
+                    <motion.div
                       key={item.num}
-                      className="p-6 group hover:border-blue-600/30 transition-all duration-300"
-                      spotlightColor="rgba(37, 99, 235, 0.16)"
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "-30px" }}
+                      transition={{ duration: 0.45, delay: idx * 0.05 }}
                     >
-                      <div>
-                        <div className="flex items-center justify-between mb-3">
-                          <div className="flex items-center gap-3">
-                            <span className="font-mono text-xs font-bold text-blue-500 tracking-wider">
-                              {item.num}
-                            </span>
-                            <span className="chip py-0 px-2 text-[10px] text-neutral-400">
-                              {item.tag}
-                            </span>
+                      <SpotlightCard
+                        className="p-5 sm:p-6 group hover:border-blue-600/30 transition-all duration-300"
+                        spotlightColor="rgba(37, 99, 235, 0.16)"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between mb-3">
+                            <div className="flex items-center gap-2.5">
+                              <span className="font-mono text-xs font-bold text-blue-400 tracking-wider">
+                                {item.num}
+                              </span>
+                              <span className="chip py-0.5 px-2.5 text-[10px] text-neutral-300 bg-neutral-900 border-neutral-800">
+                                {item.tag}
+                              </span>
+                            </div>
+                            <div className="p-2 rounded-xl bg-neutral-900 border border-neutral-800 text-blue-400">
+                              <IconComp className="w-4 h-4" />
+                            </div>
                           </div>
-                          <div className="p-2 rounded-xl bg-neutral-900 border border-neutral-800 text-blue-400">
-                            <IconComp className="w-4 h-4" />
+
+                          <h4 className="text-base sm:text-lg font-bold text-white tracking-tight mb-2">
+                            {item.title}
+                          </h4>
+
+                          <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
+                            {item.summary}
+                          </p>
+
+                          <div className="mt-4 pt-4 border-t border-neutral-900 flex items-center justify-between text-[11px] font-mono text-neutral-500">
+                            <span>Pillar {item.num} of 05</span>
+                            <span className="text-blue-500 font-medium">Core Architecture</span>
                           </div>
                         </div>
-
-                        <h4 className="text-base sm:text-lg font-bold text-white tracking-tight mb-2">
-                          {item.title}
-                        </h4>
-
-                        <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                          {item.summary}
-                        </p>
-                      </div>
-                    </SpotlightCard>
+                      </SpotlightCard>
+                    </motion.div>
                   );
                 })}
               </div>
