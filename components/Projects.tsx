@@ -176,16 +176,16 @@ export default function Projects() {
             scrollTrigger: {
               trigger: stageWrapperRef.current,
               start: "top 8%",
-              end: `+=${count * 90}%`,
+              end: `+=${count * 130}%`,
               pin: pinnedStageRef.current,
               pinSpacing: true,
-              scrub: 0.8,
+              scrub: 1.3,
               anticipatePin: 1,
               invalidateOnRefresh: true,
               snap: {
                 snapTo: 1 / (count - 1),
-                duration: { min: 0.15, max: 0.35 },
-                ease: "power1.inOut",
+                duration: { min: 0.25, max: 0.6 },
+                ease: "power2.out",
               },
               onUpdate: (self) => {
                 const idx = Math.min(
@@ -253,7 +253,7 @@ export default function Projects() {
   const activeRemainingTech = activeProject ? activeProject.technologies.length - activeVisibleTech.length : 0;
 
   return (
-    <section id="projects" className="py-20 md:py-28 relative bg-black">
+    <section id="projects" className="py-20 md:py-28 relative bg-black scroll-mt-20 lg:scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
