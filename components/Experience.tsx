@@ -94,7 +94,7 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-24 md:py-32 relative bg-black">
+    <section id="experience" className="py-20 sm:py-24 md:py-32 relative bg-black scroll-mt-20 lg:scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
