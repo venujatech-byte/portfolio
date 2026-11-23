@@ -78,12 +78,12 @@ export default function SmoothScrollEngine({
       };
     }
 
-    // Initialize Lenis with weighted, responsive inertia
+    // Initialize Lenis with weighted, responsive inertia, preserving native touch momentum
     const lenis = new Lenis({
       lerp: 0.08,
       smoothWheel: true,
       wheelMultiplier: 1,
-      touchMultiplier: 1.5,
+      syncTouch: false,
       orientation: "vertical",
       gestureOrientation: "vertical",
     });
