@@ -99,7 +99,7 @@ export default function About() {
         ) {
           const count = throughLine.length;
 
-          // Explicit initial & z-index states using autoAlpha to avoid ghosting
+          // Explicit initial & z-index states using autoAlpha and hardware acceleration
           cardsRef.current.forEach((card, i) => {
             if (!card) return;
             if (i === 0) {
@@ -109,6 +109,8 @@ export default function About() {
                 scale: 1,
                 zIndex: 2,
                 pointerEvents: "auto",
+                willChange: "transform, opacity",
+                backfaceVisibility: "hidden",
               });
             } else {
               gsap.set(card, {
@@ -117,6 +119,8 @@ export default function About() {
                 scale: 0.97,
                 zIndex: 1,
                 pointerEvents: "none",
+                willChange: "transform, opacity",
+                backfaceVisibility: "hidden",
               });
             }
           });
@@ -209,7 +213,7 @@ export default function About() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-14 md:mb-20"
         >
           <div className="flex items-center gap-3 mb-4">
@@ -227,7 +231,7 @@ export default function About() {
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="surface-card p-6 sm:p-10 md:p-12 mb-20"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
