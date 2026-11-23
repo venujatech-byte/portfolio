@@ -38,7 +38,7 @@ const itemVariants: Variants = {
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
+    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
   },
 };
 
@@ -74,21 +74,21 @@ export default function Hero() {
             scrollTrigger: {
               trigger: heroWrapperRef.current,
               start: "top top",
-              end: "+=140%",
+              end: "+=180%",
               pin: pinnedStageRef.current,
               pinSpacing: true,
-              scrub: 0.8,
+              scrub: 1.4,
               anticipatePin: 1,
               invalidateOnRefresh: true,
               snap: {
                 snapTo: [0, 0.55, 1],
-                duration: { min: 0.15, max: 0.35 },
-                ease: "power1.inOut",
+                duration: { min: 0.3, max: 0.65 },
+                ease: "power2.out",
               },
               onToggle: (self) => {
                 if (portraitContainerRef.current) {
                   portraitContainerRef.current.style.willChange = self.isActive
-                    ? "transform"
+                    ? "transform, opacity"
                     : "auto";
                 }
               },
@@ -99,7 +99,7 @@ export default function Hero() {
           if (scrollIndicatorRef.current) {
             tl.to(
               scrollIndicatorRef.current,
-              { autoAlpha: 0, y: -10, duration: 0.15, ease: "power1.out" },
+              { autoAlpha: 0, y: -10, duration: 0.2, ease: "power2.out" },
               0
             );
           }
@@ -110,7 +110,7 @@ export default function Hero() {
               y: -50,
               autoAlpha: 0,
               scale: 0.96,
-              duration: 0.35,
+              duration: 0.45,
               ease: "power2.inOut",
               pointerEvents: "none",
             },
@@ -123,7 +123,7 @@ export default function Hero() {
               portraitContainerRef.current,
               {
                 scale: 1.08,
-                duration: 0.4,
+                duration: 0.5,
                 ease: "power2.out",
               },
               0.35
@@ -138,7 +138,7 @@ export default function Hero() {
                 autoAlpha: 1,
                 y: 0,
                 scale: 1,
-                duration: 0.35,
+                duration: 0.45,
                 ease: "power2.out",
                 pointerEvents: "auto",
               },
@@ -152,8 +152,8 @@ export default function Hero() {
             {
               clipPath: "inset(0% 0% 5% 0%)",
               opacity: 0.88,
-              duration: 0.25,
-              ease: "power2.in",
+              duration: 0.3,
+              ease: "power2.inOut",
             },
             0.75
           );
