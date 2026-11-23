@@ -162,13 +162,25 @@ export default function Projects() {
           pinnedStageRef.current &&
           count > 1
         ) {
-          // Initialize slide positions: slide 0 visible, subsequent slides clipped from bottom
+          // Initialize slide positions with GPU acceleration: slide 0 visible, subsequent slides clipped from bottom
           slidesRef.current.forEach((slide, i) => {
             if (!slide) return;
             if (i === 0) {
-              gsap.set(slide, { clipPath: "inset(0% 0% 0% 0%)", autoAlpha: 1, zIndex: 1 });
+              gsap.set(slide, {
+                clipPath: "inset(0% 0% 0% 0%)",
+                autoAlpha: 1,
+                zIndex: 1,
+                willChange: "clip-path, transform",
+                backfaceVisibility: "hidden",
+              });
             } else {
-              gsap.set(slide, { clipPath: "inset(100% 0% 0% 0%)", autoAlpha: 1, zIndex: i + 1 });
+              gsap.set(slide, {
+                clipPath: "inset(100% 0% 0% 0%)",
+                autoAlpha: 1,
+                zIndex: i + 1,
+                willChange: "clip-path, transform",
+                backfaceVisibility: "hidden",
+              });
             }
           });
 
@@ -176,15 +188,15 @@ export default function Projects() {
             scrollTrigger: {
               trigger: stageWrapperRef.current,
               start: "top 8%",
-              end: `+=${count * 130}%`,
+              end: `+=${count * 140}%`,
               pin: pinnedStageRef.current,
               pinSpacing: true,
-              scrub: 1.3,
+              scrub: 1.4,
               anticipatePin: 1,
               invalidateOnRefresh: true,
               snap: {
                 snapTo: 1 / (count - 1),
-                duration: { min: 0.25, max: 0.6 },
+                duration: { min: 0.3, max: 0.7 },
                 ease: "power2.out",
               },
               onUpdate: (self) => {
@@ -211,7 +223,7 @@ export default function Projects() {
                 slide,
                 {
                   clipPath: "inset(0% 0% 0% 0%)",
-                  ease: "power1.inOut",
+                  ease: "power2.inOut",
                   duration: wipeDuration,
                 },
                 wipeStart
@@ -260,7 +272,7 @@ export default function Projects() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-8 md:mb-12"
         >
           <div className="flex items-center gap-3 mb-4">
