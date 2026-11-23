@@ -121,39 +121,42 @@ export default function About() {
             }
           });
 
-          // Pinned timeline with snap and non-overlapping autoAlpha transitions
+          // Pinned timeline with slower, weighted scroll distance and graceful animations
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: stageWrapperRef.current,
-              start: "top 15%",
-              end: "+=260%",
+              start: "top 12%",
+              end: "+=520%",
               pin: pinnedStageRef.current,
               pinSpacing: true,
-              scrub: 0.8,
+              scrub: 1.4,
               anticipatePin: 1,
               invalidateOnRefresh: true,
               snap: {
                 snapTo: 1 / (count - 1),
-                duration: { min: 0.15, max: 0.35 },
-                ease: "power1.inOut",
+                duration: { min: 0.35, max: 0.75 },
+                ease: "power2.out",
               },
               onUpdate: (self) => {
-                // Sync active index at the exact midpoint so cards are fully visible
-                const idx = Math.min(
+                // Advance active pillar index accurately during the transition window
+                const currentSlot = self.progress * (count - 1);
+                const slotBase = Math.floor(currentSlot);
+                const slotFraction = currentSlot - slotBase;
+                const activeIdx = Math.min(
                   count - 1,
-                  Math.max(0, Math.round(self.progress * (count - 1)))
+                  slotFraction >= 0.68 ? slotBase + 1 : slotBase
                 );
-                setActivePillarIndex(idx);
+                setActivePillarIndex(activeIdx);
                 if (progressFillRef.current) {
                   gsap.set(progressFillRef.current, {
-                    scaleY: Math.max(0.2, (idx + 1) / count),
+                    scaleY: Math.max(1 / count, (self.progress * (count - 1) + 1) / count),
                   });
                 }
               },
             },
           });
 
-          // Build non-overlapping dwell + transition steps
+          // Build slower, non-overlapping dwell + transition steps
           // Total timeline length: (count - 1) * 1.0 unit
           for (let i = 0; i < count - 1; i++) {
             const currentCard = cardsRef.current[i];
@@ -161,19 +164,19 @@ export default function About() {
 
             if (currentCard && nextCard) {
               const slotStart = i * 1.0;
-              const fadeOutStart = slotStart + 0.65; // 65% dwell time at 100% opacity
-              const fadeInStart = slotStart + 0.78;
+              const fadeOutStart = slotStart + 0.52; // generous dwell time for reading
+              const fadeInStart = slotStart + 0.60;
 
               tl.to(
                 currentCard,
                 {
                   autoAlpha: 0,
-                  y: -24,
-                  scale: 0.95,
+                  y: -30,
+                  scale: 0.94,
                   zIndex: 1,
                   pointerEvents: "none",
-                  duration: 0.22,
-                  ease: "power2.in",
+                  duration: 0.40,
+                  ease: "power2.inOut",
                 },
                 fadeOutStart
               ).to(
@@ -184,7 +187,7 @@ export default function About() {
                   scale: 1,
                   zIndex: 2,
                   pointerEvents: "auto",
-                  duration: 0.22,
+                  duration: 0.40,
                   ease: "power2.out",
                 },
                 fadeInStart
