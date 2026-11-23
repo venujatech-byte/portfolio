@@ -101,10 +101,13 @@ export default function Projects() {
     ) as Project[];
   }, [selectedSkill, activeFilter, filteredProjects]);
 
-  // Reset active index whenever the showcased project list changes
-  useEffect(() => {
+  // Reset active index during render whenever filter criteria changes
+  const [prevFilterKey, setPrevFilterKey] = useState<string>(`${activeFilter}-${selectedSkill || ""}`);
+  const currentFilterKey = `${activeFilter}-${selectedSkill || ""}`;
+  if (prevFilterKey !== currentFilterKey) {
+    setPrevFilterKey(currentFilterKey);
     setActiveProjectIndex(0);
-  }, [selectedSkill, activeFilter]);
+  }
 
   // GSAP ScrollTrigger Pinned Stage 3 with dynamic filter sync & snap
   useEffect(() => {
