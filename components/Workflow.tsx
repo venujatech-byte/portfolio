@@ -119,7 +119,7 @@ export default function Workflow() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-14 md:mb-20"
         >
           <div className="flex items-center gap-3 mb-4">
@@ -161,7 +161,7 @@ export default function Workflow() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                  transition={{ duration: 0.65, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
                   className="surface-card p-5 flex flex-col justify-between group hover:border-blue-600/40 transition-colors"
                 >
                   <div>
@@ -216,7 +216,7 @@ export default function Workflow() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                  transition={{ duration: 0.4, delay: idx * 0.08 }}
+                  transition={{ duration: 0.65, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
                   className="surface-card p-5 flex flex-col justify-between group hover:border-emerald-500/40 transition-colors"
                 >
                   <div>
