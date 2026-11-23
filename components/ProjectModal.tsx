@@ -56,7 +56,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="modal-project-title"
-        className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 md:p-10 overflow-y-auto"
+        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 md:p-10 overflow-y-auto"
       >
         {/* Backdrop */}
         <motion.div
@@ -68,45 +68,46 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           className="fixed inset-0 bg-black/85 backdrop-blur-md"
         />
 
-        {/* Modal Container */}
+        {/* Modal / Bottom-Sheet Container */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.94, y: 24 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.94, y: 24 }}
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 40 }}
           transition={{ type: "spring", stiffness: 350, damping: 30 }}
-          className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl sm:rounded-3xl z-10 p-5 sm:p-7 md:p-9 border border-neutral-800 bg-[#080808] shadow-2xl shadow-black/90 scrollbar-none"
+          className="relative w-full max-w-4xl h-[90dvh] sm:h-auto sm:max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl z-10 p-5 sm:p-7 md:p-9 border-t sm:border border-neutral-800 bg-[#080808] shadow-2xl shadow-black/90 scrollbar-none pb-8 sm:pb-9"
         >
-          {/* Close Button */}
-          <button
-            type="button"
-            onClick={onClose}
-            className="absolute top-4 right-4 sm:top-5 sm:right-5 p-2 rounded-xl text-neutral-400 hover:text-white transition-colors z-20 bg-neutral-900 border border-neutral-800 cursor-pointer"
-            aria-label="Close modal"
-          >
-            <X className="w-5 h-5" />
-          </button>
-
-          {/* Header Info */}
-          <div className="flex flex-wrap items-center gap-2 mb-3 relative z-10 pr-10 sm:pr-0">
-            <span className="chip py-0.5 px-3 text-xs bg-blue-500/10 border-blue-500/30 text-blue-400">
-              {project.category}
-            </span>
-            {project.badge && (
+          {/* Sticky Mobile Header with Easy-to-Tap ✕ Close Button */}
+          <div className="sticky top-0 z-30 -mt-2 -mx-2 px-2 pt-1 pb-3 mb-3 bg-[#080808]/95 backdrop-blur-md flex items-center justify-between border-b border-neutral-900 sm:border-0 sm:static sm:bg-transparent sm:p-0 sm:m-0 sm:mb-4">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="chip py-0.5 px-3 text-xs bg-blue-500/10 border-blue-500/30 text-blue-400">
-                {project.badge}
+                {project.category}
               </span>
-            )}
-            {project.role && (
-              <span className="chip py-0.5 px-3 text-xs bg-emerald-500/10 border-emerald-500/30 text-emerald-400 gap-1.5">
-                <Users className="w-3 h-3" />
-                Role: {project.role}
-              </span>
-            )}
+              {project.badge && (
+                <span className="chip py-0.5 px-3 text-xs bg-blue-500/10 border-blue-500/30 text-blue-400">
+                  {project.badge}
+                </span>
+              )}
+              {project.role && (
+                <span className="chip py-0.5 px-3 text-xs bg-emerald-500/10 border-emerald-500/30 text-emerald-400 gap-1.5">
+                  <Users className="w-3 h-3" />
+                  Role: {project.role}
+                </span>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="min-h-[44px] min-w-[44px] p-2 rounded-xl text-neutral-400 hover:text-white transition-colors bg-neutral-900 border border-neutral-800 cursor-pointer flex items-center justify-center shrink-0 ml-2"
+              aria-label="Close modal"
+            >
+              <X className="w-5 h-5" />
+            </button>
           </div>
 
           <h3
             id="modal-project-title"
-            className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight mb-4 sm:mb-5 relative z-10 pr-10 sm:pr-0"
+            className="text-xl sm:text-2xl md:text-3xl font-bold text-white tracking-tight mb-4 sm:mb-5 relative z-10"
           >
             {project.title}
           </h3>
