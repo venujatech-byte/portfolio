@@ -127,7 +127,7 @@ export default function Skills() {
   const activeCategory = skillCategories[activeCategoryIndex] || skillCategories[0];
 
   return (
-    <section id="skills" className="py-24 md:py-32 relative bg-black">
+    <section id="skills" className="py-20 sm:py-24 md:py-32 relative bg-black scroll-mt-20 lg:scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Desktop Split Layout: Sticky Left Header + Scrolling Right Cards */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -305,7 +305,7 @@ export default function Skills() {
                               key={skill.name}
                               onClick={() => handleSkillClick(skill.name)}
                               aria-pressed={isMatchActive}
-                              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
+                              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer min-h-[40px] ${
                                 isMatchActive
                                   ? "bg-blue-600 text-white border border-blue-500 shadow-md shadow-blue-600/30 font-semibold"
                                   : skill.highlight
