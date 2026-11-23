@@ -78,11 +78,15 @@ export default function SmoothScrollEngine({
       };
     }
 
-    // Initialize Lenis with weighted, responsive inertia, preserving native touch momentum
+    // Ultra-smooth organic exponential easing function (Apple / Awwwards deceleration curve)
+    const smoothEase = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
+
+    // Initialize Lenis with weighted, liquid-smooth inertia, preserving native touch momentum
     const lenis = new Lenis({
-      lerp: 0.08,
+      duration: 1.3,
+      easing: smoothEase,
       smoothWheel: true,
-      wheelMultiplier: 1,
+      wheelMultiplier: 0.9,
       syncTouch: false,
       orientation: "vertical",
       gestureOrientation: "vertical",
@@ -121,7 +125,12 @@ export default function SmoothScrollEngine({
     options?: Record<string, unknown>
   ) => {
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -80, duration: 1.1, ...options });
+      lenisRef.current.scrollTo(target, {
+        offset: -80,
+        duration: 1.3,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        ...options,
+      });
     } else if (typeof target === "string" && target.startsWith("#")) {
       const element = document.querySelector(target);
       element?.scrollIntoView({ behavior: "smooth" });
@@ -131,7 +140,11 @@ export default function SmoothScrollEngine({
   const scrollToSection = (id: string) => {
     const target = id.startsWith("#") ? id : `#${id}`;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -80, duration: 1.1 });
+      lenisRef.current.scrollTo(target, {
+        offset: -80,
+        duration: 1.3,
+        easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      });
     } else {
       const element = document.querySelector(target);
       element?.scrollIntoView({ behavior: "smooth" });
