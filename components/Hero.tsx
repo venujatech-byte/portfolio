@@ -181,27 +181,31 @@ export default function Hero() {
       {/* Pinned Stage Container (Desktop pins here, mobile scrolls naturally) */}
       <div
         ref={pinnedStageRef}
-        className="relative overflow-hidden w-full min-h-[100svh] flex items-center justify-center bg-black"
+        className="relative overflow-hidden w-full min-h-[100dvh] flex items-center justify-center bg-black"
       >
-        {/* Single Responsive Hero Portrait (Eliminates redundant double <img> rendering) */}
+        {/* Single Responsive Hero Portrait with Dark Scrim on Mobile */}
         <div
           ref={portraitContainerRef}
-          className="relative w-full aspect-[4/3] sm:aspect-video lg:aspect-auto lg:absolute lg:inset-0 pt-16 sm:pt-20 lg:pt-0 pointer-events-none"
+          className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
         >
-          <div className="relative w-full h-full min-h-[280px] lg:min-h-0">
+          <div className="relative w-full h-full">
             <Image
               src="/images/hero-portrait-v4.png"
               alt="Portrait of Venuja Silva"
               fill
               priority
               sizes="100vw"
-              className="object-cover object-[20%_center] lg:object-left"
+              className="object-cover object-top sm:object-center lg:object-left opacity-35 sm:opacity-45 lg:opacity-100"
             />
+            {/* Mobile dark bottom-to-top gradient scrim ensuring >= 4.5:1 text contrast */}
+            <div className="lg:hidden absolute inset-0 bg-gradient-to-t from-black via-black/90 to-black/40" />
+            {/* Desktop Left-to-Right subtle vignette */}
+            <div className="hidden lg:block absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent w-1/3" />
           </div>
         </div>
 
         {/* Primary Hero Content Container */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 pt-6 sm:pt-10 pb-16 sm:pb-20 md:px-10 lg:py-32">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 pt-20 sm:pt-24 pb-16 sm:pb-20 md:px-10 lg:py-32">
           <div
             ref={heroContentRef}
             className="lg:ml-[50%] lg:pl-6 xl:ml-[48%] xl:pl-10"
@@ -250,12 +254,12 @@ export default function Hero() {
               {/* Pill CTA Buttons & Socials (Intercepted via Lenis smooth scroll) */}
               <motion.div
                 variants={itemVariants}
-                className="mt-8 sm:mt-10 flex flex-wrap items-center gap-3"
+                className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto"
               >
                 <button
                   type="button"
                   onClick={() => scrollTo("#projects")}
-                  className="w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-500 text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase group inline-flex items-center gap-2 transition-all duration-300 shadow-lg shadow-blue-600/25 cursor-pointer"
+                  className="min-h-[44px] w-full sm:w-auto justify-center bg-blue-600 hover:bg-blue-500 text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase group inline-flex items-center gap-2 transition-all duration-300 shadow-lg shadow-blue-600/25 cursor-pointer"
                 >
                   <span>Explore My Work</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -263,20 +267,20 @@ export default function Hero() {
                 <button
                   type="button"
                   onClick={() => scrollTo("#contact")}
-                  className="w-full sm:w-auto justify-center border border-neutral-800 hover:border-blue-600 hover:bg-blue-600/10 text-neutral-200 hover:text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase inline-flex items-center gap-2 transition-all duration-300 cursor-pointer"
+                  className="min-h-[44px] w-full sm:w-auto justify-center border border-neutral-800 hover:border-blue-600 hover:bg-blue-600/10 text-neutral-200 hover:text-white rounded-full px-6 py-3.5 text-xs font-semibold tracking-[0.16em] uppercase inline-flex items-center gap-2 transition-all duration-300 cursor-pointer"
                 >
                   Let&apos;s Connect
                 </button>
 
                 {/* Social Icons */}
-                <div className="flex items-center justify-center w-full sm:w-auto gap-2 pt-1 sm:pt-0 sm:pl-2">
+                <div className="flex items-center justify-center gap-2 pt-2 sm:pt-0 sm:pl-2">
                   <motion.a
                     whileHover={{ scale: 1.15, rotate: 6 }}
                     whileTap={{ scale: 0.92 }}
                     href="https://github.com/venujatech-byte"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-blue-600/50 transition-colors"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-3 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-blue-600/50 transition-colors"
                     aria-label="Venuja Silva GitHub"
                   >
                     <Github className="w-4 h-4" />
@@ -287,7 +291,7 @@ export default function Hero() {
                     href="https://www.linkedin.com/in/contact-venuja-silva"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-3 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-blue-600/50 transition-colors"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-3 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-300 hover:text-white hover:border-blue-600/50 transition-colors"
                     aria-label="Venuja Silva LinkedIn"
                   >
                     <Linkedin className="w-4 h-4" />
@@ -307,7 +311,7 @@ export default function Hero() {
                       key={domain.label}
                       whileHover={{ scale: 1.07, y: -2 }}
                       transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                      className="chip gap-2 text-xs cursor-default"
+                      className="chip gap-2 text-xs cursor-default min-h-[36px]"
                     >
                       <IconComponent className={`w-3.5 h-3.5 ${domain.color}`} />
                       <span>{domain.label}</span>
@@ -316,15 +320,34 @@ export default function Hero() {
                 })}
               </motion.div>
 
+              {/* Mobile Core Focus Statement Block (< 1024px) */}
+              <motion.div
+                variants={itemVariants}
+                className="lg:hidden mt-8 p-5 sm:p-6 rounded-2xl border border-neutral-900 bg-neutral-950/80 backdrop-blur-sm"
+              >
+                <div className="inline-flex items-center gap-2.5 mb-2.5">
+                  <span className="w-5 h-[1px] bg-blue-500" />
+                  <span className="text-[10px] sm:text-xs font-mono uppercase tracking-[0.2em] text-blue-400">
+                    Core Focus &amp; Architecture
+                  </span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
+                  Full-Stack Architecture <span className="text-blue-500">•</span> Rust Systems <span className="text-blue-500">•</span> Embedded IoT
+                </h2>
+                <p className="text-xs sm:text-sm font-mono text-neutral-400 leading-relaxed mt-2">
+                  Bridging bare-metal firmware, high-performance network clients, and production-grade reactive interfaces.
+                </p>
+              </motion.div>
+
               {/* Scroll to explore (Lenis-intercepted) */}
               <div
                 ref={scrollIndicatorRef}
-                className="mt-10 sm:mt-12"
+                className="mt-8 sm:mt-12"
               >
                 <button
                   type="button"
                   onClick={() => scrollTo("#about")}
-                  className="text-neutral-500 hover:text-neutral-300 inline-flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase transition-colors group cursor-pointer"
+                  className="text-neutral-500 hover:text-neutral-300 inline-flex items-center gap-2 text-[0.62rem] tracking-[0.22em] uppercase transition-colors group cursor-pointer min-h-[44px]"
                 >
                   <span>Scroll to explore</span>
                   <motion.div
