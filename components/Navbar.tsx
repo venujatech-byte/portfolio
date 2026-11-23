@@ -152,8 +152,8 @@ export default function Navbar() {
                         className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-blue-600 rounded-full shadow-sm shadow-blue-500/50"
                         transition={{
                           type: "spring",
-                          stiffness: 400,
-                          damping: 32,
+                          stiffness: 300,
+                          damping: 30,
                         }}
                       />
                     )}
