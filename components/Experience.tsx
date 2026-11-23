@@ -101,7 +101,7 @@ export default function Experience() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-14 md:mb-20"
         >
           <div className="flex items-center gap-3 mb-4">
@@ -126,7 +126,7 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               whileHover={{ y: -4, transition: { duration: 0.25 } }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
+              transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
             >
               <SpotlightCard
                 className="p-5 sm:p-8 md:p-11 hover:border-blue-600/30 transition-all duration-300"
