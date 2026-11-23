@@ -154,7 +154,7 @@ export default function Skills() {
             <div className="hidden lg:flex items-center gap-5 p-5 rounded-2xl border border-neutral-900 bg-neutral-950/80 mb-6">
               <div className="w-1 h-28 rounded-full bg-neutral-900 overflow-hidden relative">
                 <div
-                  className="w-full bg-blue-600 rounded-full transition-all duration-300 origin-top"
+                  className="w-full bg-blue-600 rounded-full transition-all duration-500 ease-out origin-top"
                   style={{
                     height: `${((activeCategoryIndex + 1) / skillCategories.length) * 100}%`,
                   }}
@@ -240,14 +240,14 @@ export default function Skills() {
                   ref={(el) => {
                     cardRefs.current[index] = el;
                   }}
-                  className={`transition-all duration-300 ${
+                  className={`transition-all duration-500 ease-out ${
                     isActive
                       ? "opacity-100 scale-[1.01]"
                       : "opacity-100 lg:opacity-65 hover:opacity-100"
                   }`}
                 >
                   <SpotlightCard
-                    className={`p-6 sm:p-8 rounded-2xl transition-all duration-300 ${
+                    className={`p-6 sm:p-8 rounded-2xl transition-all duration-500 ease-out ${
                       isActive
                         ? "border-blue-500/40 bg-neutral-950/90 shadow-xl shadow-blue-950/10 ring-1 ring-blue-500/20"
                         : "border-neutral-900 bg-neutral-950/50 hover:border-neutral-800"
@@ -263,7 +263,7 @@ export default function Skills() {
                       <div className="flex items-center justify-between mb-4">
                         <div className="flex items-center gap-3.5">
                           <div
-                            className={`p-2.5 rounded-xl border transition-all duration-300 ${
+                            className={`p-2.5 rounded-xl border transition-all duration-500 ease-out ${
                               isActive
                                 ? "bg-blue-600/10 border-blue-500/40 shadow-sm shadow-blue-500/20"
                                 : "bg-neutral-900 border-neutral-800"
