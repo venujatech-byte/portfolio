@@ -47,6 +47,13 @@ export default function SmoothScrollEngine({
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // A direct hash can be missed while scroll libraries initialize. Only
+    // restore it if the browser is still at the top after the first layout.
+    const anchor = document.getElementById(window.location.hash.slice(1));
+    const restoreHash = window.requestAnimationFrame(() => {
+      if (anchor && window.scrollY <= 1) anchor.scrollIntoView({ behavior: "instant" });
+    });
+
     // Respect user's motion preferences
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -74,6 +81,7 @@ export default function SmoothScrollEngine({
 
     if (prefersReducedMotion) {
       return () => {
+        window.cancelAnimationFrame(restoreHash);
         progressTrigger?.kill();
       };
     }
@@ -112,6 +120,7 @@ export default function SmoothScrollEngine({
     ScrollTrigger.refresh();
 
     return () => {
+      window.cancelAnimationFrame(restoreHash);
       gsap.ticker.remove(tickerCallback);
       lenis.off("scroll", handleScroll);
       progressTrigger?.kill();
@@ -133,7 +142,7 @@ export default function SmoothScrollEngine({
       });
     } else if (typeof target === "string" && target.startsWith("#")) {
       const element = document.querySelector(target);
-      element?.scrollIntoView({ behavior: "smooth" });
+      element?.scrollIntoView({ behavior: "instant" });
     }
   };
 
@@ -147,7 +156,7 @@ export default function SmoothScrollEngine({
       });
     } else {
       const element = document.querySelector(target);
-      element?.scrollIntoView({ behavior: "smooth" });
+      element?.scrollIntoView({ behavior: "instant" });
     }
   };
 
