@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import {
   CheckCircle2,
   Calendar,
@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { Github } from "@/components/BrandIcons";
+import SpotlightCard from "@/components/motion/SpotlightCard";
 
 export default function Experience() {
   const experiences = [
@@ -93,14 +94,14 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-24 md:py-32 relative bg-black">
+    <section id="experience" className="py-20 sm:py-24 md:py-32 relative bg-black scroll-mt-20 lg:scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-14 md:mb-20"
         >
           <div className="flex items-center gap-3 mb-4">
@@ -125,10 +126,13 @@ export default function Experience() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               whileHover={{ y: -4, transition: { duration: 0.25 } }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="surface-card p-5 sm:p-8 md:p-11 hover:border-blue-600/30 transition-colors"
+              transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className="grid gap-8 md:grid-cols-12 md:gap-12">
+              <SpotlightCard
+                className="p-5 sm:p-8 md:p-11 hover:border-blue-600/30 transition-all duration-300"
+                spotlightColor="rgba(37, 99, 235, 0.14)"
+              >
+                <div className="grid gap-8 md:grid-cols-12 md:gap-12">
                 {/* Left Column: Role Details */}
                 <div className="md:col-span-4 flex flex-col justify-between">
                   <div>
@@ -205,7 +209,8 @@ export default function Experience() {
                   )}
                 </div>
               </div>
-            </motion.article>
+            </SpotlightCard>
+          </motion.article>
           ))}
         </div>
       </div>

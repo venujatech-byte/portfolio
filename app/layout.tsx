@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import ScrollProgress from "@/components/ScrollProgress";
+import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import { FilterProvider } from "@/components/FilterContext";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -80,10 +81,13 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} scroll-smooth dark bg-black`}
     >
       <body className="min-h-screen bg-black text-zinc-100 antialiased selection:bg-blue-600 selection:text-white relative">
-        <ScrollProgress />
-        <div className="relative z-10 flex min-h-screen flex-col">
-          {children}
-        </div>
+        <SmoothScrollProvider>
+          <FilterProvider>
+            <div className="relative z-10 flex min-h-screen flex-col">
+              {children}
+            </div>
+          </FilterProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import {
   FolderGit2,
   ArrowUpRight,
@@ -84,7 +84,7 @@ export default function GithubSection() {
   ];
 
   return (
-    <section className="py-24 md:py-32 relative bg-black">
+    <section id="github" className="py-20 sm:py-24 md:py-32 relative bg-black scroll-mt-20 lg:scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="surface-card p-5 sm:p-10 md:p-16 relative overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
@@ -128,7 +128,7 @@ export default function GithubSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -5, transition: { duration: 0.25 } }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
+                transition={{ duration: 0.6, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
                 className="p-4 sm:p-6 rounded-2xl bg-neutral-950/80 hover:bg-neutral-900 border border-neutral-900 hover:border-blue-600/40 transition-all duration-300 group flex flex-col justify-between"
               >
                 <div>
