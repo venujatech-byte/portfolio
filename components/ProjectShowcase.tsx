@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Palette, Users } from "lucide-react";
 import { Github } from "@/components/BrandIcons";
 import type { Project } from "@/data/projects";
@@ -41,8 +41,18 @@ export default function ProjectShowcase({ projects, onInspect }: {
   onInspect: (project: Project) => void;
 }) {
   const [index, setIndex] = useState(0);
+  const choices = useRef<HTMLDivElement>(null);
   const active = projects[index] ?? projects[0];
   const position = projects[index] ? index : 0;
+  useEffect(() => {
+    const rail = choices.current;
+    const selected = rail?.querySelector('[aria-pressed="true"]');
+    if (!rail || !selected || rail.scrollWidth <= rail.clientWidth) return;
+    const bounds = rail.getBoundingClientRect();
+    const current = selected.getBoundingClientRect();
+    if (current.left < bounds.left) rail.scrollLeft += current.left - bounds.left - 4;
+    else if (current.right > bounds.right) rail.scrollLeft += current.right - bounds.right + 4;
+  }, [position]);
   if (!active) return null;
   const visibleTech = active.technologies.slice(0, 5);
   const remainingTech = active.technologies.length - visibleTech.length;
@@ -65,7 +75,7 @@ export default function ProjectShowcase({ projects, onInspect }: {
         </div>
       </div>
       {projects.length > 1 && (
-        <div role="group" aria-label="Choose a project" className="mt-3 flex flex-wrap gap-1.5">
+        <div ref={choices} role="group" aria-label="Choose a project" className="project-choices mt-3">
           {projects.map((project, i) => (
             <button key={project.id} type="button" aria-pressed={i === position}
               aria-controls="project-stage" onClick={() => setIndex(i)}
@@ -105,7 +115,7 @@ export default function ProjectShowcase({ projects, onInspect }: {
             ))}
           </div>
         </div>
-        <div className="min-w-0 rounded-2xl border border-blue-200/10 bg-[#080c15] p-2.5 sm:p-3">
+        <div className="min-w-0 rounded-2xl border border-blue-200/10 bg-[#080c15] p-2.5 sm:p-3 lg:self-center">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-[0.67rem] font-mono text-slate-400">
             <span className="text-blue-200">{fedora ? "Interactive preview" : projectVisualLabel(active)}</span>
             <span className="text-slate-500">Project preview</span>

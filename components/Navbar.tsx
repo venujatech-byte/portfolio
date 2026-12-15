@@ -120,7 +120,7 @@ export default function Navbar() {
               </span>
             </Link>
 
-            {/* Desktop Navigation Links with Gliding Active Line Indicator */}
+            {/* The line belongs to the current link, including during fast scroll. */}
             <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Main navigation">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
@@ -137,16 +137,7 @@ export default function Navbar() {
                   >
                     <span>{link.name}</span>
                     {isActive && (
-                      <motion.span
-                        aria-hidden="true"
-                        layoutId={reduceMotion ? undefined : "active-nav-line"}
-                        className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-blue-600 rounded-full shadow-sm shadow-blue-500/50"
-                        transition={{
-                          type: "spring",
-                          stiffness: 300,
-                          damping: 30,
-                        }}
-                      />
+                      <span aria-hidden="true" className="nav-active-line" />
                     )}
                   </a>
                 );
@@ -203,7 +194,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={closeMenuOnNavigate}
-                className="min-h-[40px] px-3.5 py-1.5 rounded-full text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-white bg-blue-600 hover:bg-blue-500 transition-colors cursor-pointer"
+                className="inline-flex min-h-10 items-center justify-center px-3.5 py-1.5 rounded-full text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-white bg-blue-600 hover:bg-blue-500 transition-colors cursor-pointer"
               >
                 Connect
               </a>

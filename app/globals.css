@@ -140,7 +140,7 @@ body {
 
 /* Project and engineering index surfaces share one responsive layout. */
 .pillar-card {
-  padding: clamp(1rem, 2.6vw, 1.65rem);
+  padding: clamp(1rem, 2vw, 1.2rem) clamp(1rem, 2.5vw, 1.65rem);
   background: linear-gradient(120deg, #10192b, #0a101b 60%);
   border-color: #21314b;
 }
@@ -220,4 +220,40 @@ li:target > .pillar-card {
 .project-dialog::backdrop { background: rgb(2 6 15 / 86%); backdrop-filter: blur(8px); }
 @media (min-width: 40rem) {
   .project-dialog[open] { align-items: center; padding: 1.5rem; }
+}
+
+.nav-active-line {
+  position: absolute;
+  inset: auto 0 -.375rem;
+  height: 2px;
+  border-radius: 999px;
+  background: #3b82f6;
+  box-shadow: 0 0 10px #3b82f657;
+}
+.project-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .375rem;
+}
+@media (max-width: 39.999rem) {
+  .project-choices {
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 5px 4px 6px;
+  }
+  .project-choices > button {
+    flex: none;
+    min-height: 2.75rem;
+    white-space: nowrap;
+  }
+  .project-choices > button:focus-visible { outline-offset: 1px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nav-active-line { animation: active-line-in .18s ease-out both; }
+}
+@keyframes active-line-in {
+  from { opacity: .4; scale: .65 1; }
+  to { opacity: 1; scale: 1; }
 }

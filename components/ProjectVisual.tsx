@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDownRight, ArrowRight, Layers3 } from "lucide-react";
+import { ArrowDownRight, ArrowRight } from "lucide-react";
 import type { Project } from "@/data/projects";
 
 // These are architecture labels from the project descriptions, not telemetry.
@@ -28,10 +28,7 @@ export default function ProjectVisual({ project, sizes }: { project: Project; si
 
   return (
     <div className="project-diagram">
-      <div className="mb-4 flex items-center gap-2 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-blue-300">
-        <Layers3 aria-hidden="true" className="size-3.5" /> Architecture overview
-      </div>
-      <ol className="grid gap-2 min-[860px]:grid-cols-3">
+      <ol aria-label="Architecture stages" className="grid gap-2 min-[860px]:grid-cols-3">
         {steps.map((step, i) => (
           <li key={step} className="relative flex min-w-0 items-center gap-3 rounded-xl border border-blue-400/10 bg-[#10182a] px-3 py-2.5 text-xs font-medium text-slate-200 min-[860px]:block">
             <span className="shrink-0 font-mono text-[0.65rem] text-blue-300 min-[860px]:mb-1.5 min-[860px]:block">0{i + 1}</span>

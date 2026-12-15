@@ -32,7 +32,7 @@ export default function Projects() {
   }
 
   return (
-    <section id="projects" className="relative scroll-mt-20 bg-black py-20 md:py-28 lg:scroll-mt-24">
+    <section id="projects" className="relative scroll-mt-20 bg-black pt-10 pb-16 md:pt-14 md:pb-20 lg:scroll-mt-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-7">
           <p className="eyebrow mb-4 flex items-center gap-3"><span className="rule-accent" />03 — Featured Work</p>
@@ -45,8 +45,8 @@ export default function Projects() {
           </p>
         </div>
 
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter projects by category">
+        <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-2">
+          <div className="project-choices min-w-0" role="group" aria-label="Filter projects by category">
             {filterOptions.map((category) => (
               <button key={category} type="button" aria-pressed={activeFilter === category}
                 onClick={() => setActiveFilter(category)} className="project-select">

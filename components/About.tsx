@@ -143,7 +143,7 @@ export default function About() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-start lg:gap-12 xl:gap-20">
           <div className="lg:sticky lg:top-28">
             <p className="eyebrow mb-4 flex items-center gap-3"><span className="rule-accent" />The Through-Line</p>
-            <h3 className="max-w-[15ch] text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl xl:text-5xl">
+            <h3 className="text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl xl:text-[2.65rem]">
               Five Pillars Anchoring <span className="text-blue-400">My Engineering Practice</span>
             </h3>
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-neutral-400">
@@ -161,7 +161,7 @@ export default function About() {
               ))}
             </ol>
           </div>
-          <ol className="grid gap-3 sm:gap-4">
+          <ol className="grid gap-3">
             {throughLine.map(({ num, title, summary, tag, icon: Icon }) => (
               <li key={num} id={`pillar-${num}`} className="scroll-mt-28">
                 <SpotlightCard className="pillar-card">
