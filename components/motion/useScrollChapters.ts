@@ -24,7 +24,7 @@ export function useScrollChapters(
     const stickyTop = () => parseFloat(getComputedStyle(sticky).top) || 0;
     const travel = () => area.offsetHeight - sticky.offsetHeight;
 
-    function update() {
+    const update = () => {
       frame = 0;
       const enabled = media.matches && sticky.offsetHeight + stickyTop() + 8 < window.innerHeight;
       area.toggleAttribute("data-scroll-chapters", enabled);
@@ -35,7 +35,7 @@ export function useScrollChapters(
       if (length > 0 && distance >= -1 && distance <= length + 1) {
         onChapter(Math.min(count - 1, Math.max(0, Math.round(distance / length * (count - 1)))));
       }
-    }
+    };
 
     function schedule() {
       if (!frame) frame = window.requestAnimationFrame(update);
