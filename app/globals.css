@@ -277,7 +277,11 @@ main #hero { scroll-margin-top: 0; }
   background: linear-gradient(to top, #05070bd9, transparent 31%), linear-gradient(110deg, #14233c24, transparent 42%);
   pointer-events: none;
 }
-.hero-portrait img { transform: translateX(1.5%) scale(1.12); transform-origin: 0 58%; }
+.hero-portrait img { transform: scale(1.12); transform-origin: 0 58%; }
+@media (max-width: 39.999rem) {
+  .hero-portrait { min-height: clamp(17.5rem, 72vw, 24rem); }
+  .hero-portrait img { transform: translateX(6%) scale(1.33); }
+}
 .hero-copy { min-width: 0; }
 @media (min-width: 40rem) {
   :root { --portfolio-nav-height: 5.2rem; }
