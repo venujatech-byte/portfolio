@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 
-const storyMedia = "(min-width: 76rem) and (min-height: 40rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)";
+const storyMedia = "(min-width: 76rem) and (min-height: 40rem) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference)";
 
 // Use the document's real scroll position. No wheel handlers, snapping or extra page lock.
 export function useScrollChapters(

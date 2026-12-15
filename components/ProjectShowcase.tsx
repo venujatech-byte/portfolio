@@ -109,7 +109,7 @@ export default function ProjectShowcase({ projects, onInspect, paused }: {
       <p role="status" className="sr-only">{active.title}, project {position + 1} of {projects.length}</p>
       <article id="project-stage" aria-labelledby="project-stage-title" key={active.id}
         className="project-swap project-stage grid min-w-0 items-start gap-5">
-        <div className="min-w-0">
+        <div className="case-study-copy min-w-0">
           <div className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-[0.69rem] font-mono text-blue-300">
             <span>{active.category}</span>
             {active.badge && <span className="text-slate-400">{active.badge}</span>}

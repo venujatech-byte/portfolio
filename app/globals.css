@@ -300,7 +300,11 @@ main #hero { scroll-margin-top: 0; }
     min-height: 0;
     height: clamp(24rem, calc(100svh - var(--portfolio-nav-height) - 3rem), 42rem);
   }
-  .hero-portrait img { object-position: 7% center; transform: none; }
+  .hero-portrait img {
+    object-position: 7% center;
+    transform: translateX(17%) scale(1.15);
+    transform-origin: 32% 45%;
+  }
   .hero-title { font-size: clamp(3.6rem, min(6.85vw, 13svh), 7rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -344,7 +348,16 @@ main #hero { scroll-margin-top: 0; }
 /* Desktop story length is added only when the complete stage fits above the fold. */
 .case-study-panel { top: calc(var(--portfolio-nav-height) + .5rem); }
 .case-study-travel, .case-study-hint { display: none; }
-@media (min-width: 76rem) and (min-height: 40rem) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 76rem) and (min-height: 40rem) and (not (pointer: coarse)) and (prefers-reduced-motion: no-preference) {
+  .case-study-panel { padding: clamp(1rem, 1.65vw, 1.5rem); }
+  .case-study-panel .project-stage {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+    gap: 1rem;
+    padding: clamp(.9rem, 1.5vw, 1.25rem);
+  }
+  .case-study-panel #project-stage-title { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+  .case-study-copy > :not(:first-child) { margin-top: .65rem; }
+  .case-study-copy > :first-child { margin-bottom: .5rem; }
   .case-study-track[data-scroll-chapters] .case-study-panel { position: sticky; z-index: 1; }
   .case-study-track[data-scroll-chapters] .case-study-travel {
     display: block;

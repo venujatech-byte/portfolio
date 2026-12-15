@@ -12,7 +12,7 @@ export default function Hero() {
             alt="Venuja Silva speaking into a microphone"
             fill
             preload
-            sizes="(min-width: 1024px) 52vw, 100vw"
+            sizes="(min-width: 1024px) 72vw, 100vw"
             className="object-cover object-left"
           />
           <figcaption className="absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 px-4 py-4 text-[10px] uppercase tracking-[.2em] text-neutral-300 sm:px-6">
