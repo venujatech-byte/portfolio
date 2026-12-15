@@ -9,11 +9,11 @@ import CommandPalette from "@/components/CommandPalette";
 
 const navLinks = [
   { num: "01", name: "About", href: "#about", id: "about" },
-  { num: "02", name: "Skills", href: "#skills", id: "skills" },
-  { num: "03", name: "Projects", href: "#projects", id: "projects" },
+  { num: "02", name: "Projects", href: "#projects", id: "projects" },
+  { num: "03", name: "Skills", href: "#skills", id: "skills" },
   { num: "04", name: "Experience", href: "#experience", id: "experience" },
   { num: "05", name: "Education", href: "#education", id: "education" },
-  { num: "06", name: "Workflow", href: "#workflow", id: "workflow" },
+  { num: "06", name: "Methodology", href: "#workflow", id: "workflow" },
   { num: "07", name: "Contact", href: "#contact", id: "contact" },
 ];
 
@@ -100,28 +100,28 @@ export default function Navbar() {
     <>
       <header
         ref={headerRef}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        className={`portfolio-nav fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
           scrolled || mobileMenuOpen
-            ? "glass-nav shadow-lg shadow-black/40 border-b border-neutral-900/80"
+            ? "glass-nav shadow-lg shadow-black/40"
             : "bg-transparent"
-        } py-3 sm:py-3.5 lg:py-5`}
+        }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-10 sm:h-11 lg:h-12">
+        <div className="max-w-[91rem] mx-auto px-4 sm:px-8 lg:px-10">
+          <div className="portfolio-nav-row flex items-center justify-between gap-3">
             {/* Logo / Brand */}
             <Link
               href="/#hero"
               onClick={closeMenuOnNavigate}
-              className="flex items-center gap-2 group focus:outline-none"
+              className="flex items-center gap-2 group"
               aria-label="Venuja Silva Homepage"
             >
-              <span className="font-bold text-sm sm:text-base tracking-[0.18em] uppercase text-white">
+              <span className="font-semibold text-xl sm:text-2xl tracking-[-.035em] text-white">
                 Venuja<span className="text-blue-600">.</span>
               </span>
             </Link>
 
             {/* The line belongs to the current link, including during fast scroll. */}
-            <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Main navigation">
+            <nav className="hidden lg:flex shrink-0 items-center gap-2 xl:gap-6" aria-label="Main navigation">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
@@ -129,7 +129,7 @@ export default function Navbar() {
                     key={link.name}
                     href={link.href}
                     aria-current={isActive ? "location" : undefined}
-                    className={`relative py-1 text-[0.72rem] font-medium tracking-[0.16em] uppercase transition-colors ${
+                    className={`relative flex min-h-11 items-center text-sm font-medium transition-colors ${
                       isActive
                         ? "text-white"
                         : "text-neutral-400 hover:text-white"
@@ -145,12 +145,12 @@ export default function Navbar() {
             </nav>
 
             {/* Desktop Right Action Icons & Visible Cmd+K Command Palette Trigger */}
-            <div className="hidden lg:flex items-center gap-3">
+            <div className="hidden lg:flex shrink-0 items-center gap-2">
               {/* Cmd+K Palette Trigger Hint */}
               <button
                 type="button"
                 onClick={() => setCommandPaletteOpen(true)}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-800 bg-neutral-950/80 hover:bg-neutral-900 hover:border-neutral-700 text-xs text-neutral-400 hover:text-white transition-all cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-11 px-3 rounded-full bg-neutral-900/80 hover:bg-neutral-800 text-xs text-neutral-400 hover:text-white transition-all cursor-pointer"
                 aria-label="Search and command palette (Cmd+K)"
               >
                 <Search className="w-3.5 h-3.5 text-neutral-500" />
@@ -164,7 +164,7 @@ export default function Navbar() {
                 href="https://github.com/venujatech-byte"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden xl:block p-2 text-neutral-400 hover:text-white rounded-full hover:bg-neutral-900 border border-transparent hover:border-neutral-800 transition-colors"
+                className="hidden 2xl:block p-2 text-neutral-400 hover:text-white rounded-full hover:bg-neutral-900 border border-transparent hover:border-neutral-800 transition-colors"
                 aria-label="GitHub Profile"
               >
                 <Github className="w-4 h-4" />
@@ -173,7 +173,7 @@ export default function Navbar() {
                 href="https://www.linkedin.com/in/contact-venuja-silva"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden xl:block p-2 text-neutral-400 hover:text-white rounded-full hover:bg-neutral-900 border border-transparent hover:border-neutral-800 transition-colors"
+                className="hidden 2xl:block p-2 text-neutral-400 hover:text-white rounded-full hover:bg-neutral-900 border border-transparent hover:border-neutral-800 transition-colors"
                 aria-label="LinkedIn Profile"
                 title="Venuja Silva LinkedIn"
               >
@@ -182,7 +182,7 @@ export default function Navbar() {
               <a
                 href="#contact"
                 onClick={closeMenuOnNavigate}
-                className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-[0.72rem] font-semibold tracking-[0.14em] uppercase bg-blue-600 hover:bg-blue-500 text-white transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-blue-600/20 cursor-pointer"
+                className="inline-flex items-center gap-2 min-h-11 rounded-full px-4 text-sm font-semibold bg-blue-600 hover:bg-blue-500 text-white transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-blue-600/20 cursor-pointer"
               >
                 Let&apos;s Connect
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -221,7 +221,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="lg:hidden fixed inset-x-0 top-[3.75rem] sm:top-16 bottom-0 z-40 bg-black/98 backdrop-blur-2xl flex flex-col justify-between p-5 sm:p-6 overflow-y-auto border-t border-neutral-900/90"
+              className="lg:hidden fixed inset-x-0 top-[var(--portfolio-nav-height)] bottom-0 z-40 bg-black/98 backdrop-blur-2xl flex flex-col justify-between p-5 sm:p-6 overflow-y-auto border-t border-neutral-900/90"
               id="mobile-nav-drawer"
             >
               <div className="flex flex-col gap-1.5">

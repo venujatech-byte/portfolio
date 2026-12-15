@@ -17,8 +17,8 @@ export default function Home() {
       <main className="flex-grow overflow-x-clip">
         <Hero />
         <About />
-        <Skills />
         <Projects />
+        <Skills />
         <Experience />
         <Education />
         <Workflow />
