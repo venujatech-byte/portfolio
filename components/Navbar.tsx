@@ -1,18 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, type MouseEvent } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Menu, X, ArrowUpRight, Search } from "lucide-react";
 import { Github, Linkedin } from "@/components/BrandIcons";
-import { useScrollEngine } from "@/components/motion/SmoothScrollEngine";
 import CommandPalette from "@/components/CommandPalette";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const navLinks = [
   { num: "01", name: "About", href: "#about", id: "about" },
@@ -29,82 +22,84 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("");
-  const { scrollToSection } = useScrollEngine();
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-      if (window.scrollY < 180) {
-        setActiveSection("");
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Lock body scroll while mobile menu drawer is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [mobileMenuOpen]);
-
-  // Close mobile drawer on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && mobileMenuOpen) {
-        setMobileMenuOpen(false);
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [mobileMenuOpen]);
-
-  // GSAP ScrollTrigger to track active section across normal and pinned sections accurately
-  useEffect(() => {
-    const triggers: ScrollTrigger[] = [];
-
-    navLinks.forEach((link) => {
-      const el = document.getElementById(link.id);
-      if (!el) return;
-
-      const st = ScrollTrigger.create({
-        trigger: el,
-        start: "top center",
-        end: "bottom center",
-        onToggle: (self) => {
-          if (self.isActive && window.scrollY >= 180) {
-            setActiveSection(link.id);
-          }
-        },
-      });
-
-      triggers.push(st);
+    const sections = navLinks.flatMap(({ id }) => {
+      const section = document.getElementById(id);
+      return section ? [section] : [];
     });
+    let frame = 0;
 
+    function update() {
+      frame = 0;
+      const viewport = window.innerHeight;
+      const scrollY = window.scrollY;
+      // Read the painted document, not the last clicked target or timeline.
+      const line = (headerRef.current?.offsetHeight ?? 72) + Math.min(viewport * 0.18, 125);
+      let active: HTMLElement | undefined;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top > line) break;
+        active = section;
+      }
+      const fitsViewport = document.documentElement.scrollHeight <= viewport + 2;
+      const atEnd = !fitsViewport && scrollY + viewport >= document.documentElement.scrollHeight - 2;
+      setActiveSection((atEnd ? sections[sections.length - 1] : active)?.id ?? "");
+      setScrolled(scrollY > 20);
+    }
+
+    function schedule() {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    }
+
+    const resize = new ResizeObserver(schedule);
+    resize.observe(document.body);
+    if (headerRef.current) resize.observe(headerRef.current);
+    sections.forEach((section) => resize.observe(section));
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
     return () => {
-      triggers.forEach((t) => t.kill());
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
+      resize.disconnect();
     };
   }, []);
 
-  const handleNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string,
-    id: string
-  ) => {
-    e.preventDefault();
-    setActiveSection(id);
-    scrollToSection(href);
-  };
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    function escape(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setMobileMenuOpen(false);
+      menuButton.current?.focus();
+    }
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    function onDesktop(event: MediaQueryListEvent) {
+      if (event.matches) setMobileMenuOpen(false);
+    }
+    window.addEventListener("keydown", escape);
+    desktop.addEventListener("change", onDesktop);
+    return () => {
+      window.removeEventListener("keydown", escape);
+      desktop.removeEventListener("change", onDesktop);
+    };
+  }, [mobileMenuOpen]);
+
+  function closeMenuOnNavigate(event: MouseEvent<HTMLAnchorElement>) {
+    if (!event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) {
+      setMobileMenuOpen(false);
+    }
+  }
 
   return (
     <>
       <header
+        ref={headerRef}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled || mobileMenuOpen
             ? "glass-nav shadow-lg shadow-black/40 border-b border-neutral-900/80"
@@ -115,13 +110,8 @@ export default function Navbar() {
           <div className="flex items-center justify-between h-10 sm:h-11 lg:h-12">
             {/* Logo / Brand */}
             <Link
-              href="/"
-              onClick={(e) => {
-                e.preventDefault();
-                setActiveSection("");
-                if (mobileMenuOpen) setMobileMenuOpen(false);
-                scrollToSection("#hero");
-              }}
+              href="/#hero"
+              onClick={closeMenuOnNavigate}
               className="flex items-center gap-2 group focus:outline-none"
               aria-label="Venuja Silva Homepage"
             >
@@ -131,14 +121,14 @@ export default function Navbar() {
             </Link>
 
             {/* Desktop Navigation Links with Gliding Active Line Indicator */}
-            <nav className="hidden lg:flex items-center gap-7">
+            <nav className="hidden lg:flex items-center gap-5 xl:gap-7" aria-label="Main navigation">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
                   <a
                     key={link.name}
                     href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href, link.id)}
+                    aria-current={isActive ? "location" : undefined}
                     className={`relative py-1 text-[0.72rem] font-medium tracking-[0.16em] uppercase transition-colors ${
                       isActive
                         ? "text-white"
@@ -148,7 +138,8 @@ export default function Navbar() {
                     <span>{link.name}</span>
                     {isActive && (
                       <motion.span
-                        layoutId="active-nav-line"
+                        aria-hidden="true"
+                        layoutId={reduceMotion ? undefined : "active-nav-line"}
                         className="absolute -bottom-1.5 left-0 right-0 h-[2px] bg-blue-600 rounded-full shadow-sm shadow-blue-500/50"
                         transition={{
                           type: "spring",
@@ -163,7 +154,7 @@ export default function Navbar() {
             </nav>
 
             {/* Desktop Right Action Icons & Visible Cmd+K Command Palette Trigger */}
-            <div className="hidden md:flex items-center gap-3">
+            <div className="hidden lg:flex items-center gap-3">
               {/* Cmd+K Palette Trigger Hint */}
               <button
                 type="button"
@@ -182,7 +173,7 @@ export default function Navbar() {
                 href="https://github.com/venujatech-byte"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 text-neutral-400 hover:text-white rounded-full hover:bg-neutral-900 border border-transparent hover:border-neutral-800 transition-colors"
+                className="hidden xl:block p-2 text-neutral-400 hover:text-white rounded-full hover:bg-neutral-900 border border-transparent hover:border-neutral-800 transition-colors"
                 aria-label="GitHub Profile"
               >
                 <Github className="w-4 h-4" />
@@ -191,42 +182,37 @@ export default function Navbar() {
                 href="https://www.linkedin.com/in/contact-venuja-silva"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 text-neutral-400 hover:text-white rounded-full hover:bg-neutral-900 border border-transparent hover:border-neutral-800 transition-colors"
+                className="hidden xl:block p-2 text-neutral-400 hover:text-white rounded-full hover:bg-neutral-900 border border-transparent hover:border-neutral-800 transition-colors"
                 aria-label="LinkedIn Profile"
                 title="Venuja Silva LinkedIn"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveSection("contact");
-                  scrollToSection("#contact");
-                }}
+              <a
+                href="#contact"
+                onClick={closeMenuOnNavigate}
                 className="inline-flex items-center gap-2 rounded-full px-5 py-2 text-[0.72rem] font-semibold tracking-[0.14em] uppercase bg-blue-600 hover:bg-blue-500 text-white transition-all duration-300 hover:-translate-y-0.5 shadow-md shadow-blue-600/20 cursor-pointer"
               >
                 Let&apos;s Connect
                 <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+              </a>
             </div>
 
             {/* Mobile Header Actions (< 1024px) */}
             <div className="flex lg:hidden items-center gap-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  if (mobileMenuOpen) setMobileMenuOpen(false);
-                  setActiveSection("contact");
-                  scrollToSection("#contact");
-                }}
+              <a
+                href="#contact"
+                onClick={closeMenuOnNavigate}
                 className="min-h-[40px] px-3.5 py-1.5 rounded-full text-[0.7rem] font-semibold tracking-[0.14em] uppercase text-white bg-blue-600 hover:bg-blue-500 transition-colors cursor-pointer"
               >
                 Connect
-              </button>
+              </a>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+                ref={menuButton}
+                aria-controls="mobile-nav-drawer"
                 aria-expanded={mobileMenuOpen}
                 className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-200 hover:text-white rounded-xl transition-colors bg-neutral-900 border border-neutral-800 cursor-pointer"
               >
@@ -240,9 +226,9 @@ export default function Navbar() {
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -6 }}
+              initial={reduceMotion ? false : { opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
               transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="lg:hidden fixed inset-x-0 top-[3.75rem] sm:top-16 bottom-0 z-40 bg-black/98 backdrop-blur-2xl flex flex-col justify-between p-5 sm:p-6 overflow-y-auto border-t border-neutral-900/90"
               id="mobile-nav-drawer"
@@ -275,12 +261,8 @@ export default function Navbar() {
                       <a
                         key={link.name}
                         href={link.href}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          setMobileMenuOpen(false);
-                          setActiveSection(link.id);
-                          scrollToSection(link.href);
-                        }}
+                        onClick={closeMenuOnNavigate}
+                        aria-current={isActive ? "location" : undefined}
                         className={`min-h-[48px] px-4 py-3 rounded-xl flex items-center justify-between text-sm transition-colors ${
                           isActive
                             ? "text-white bg-blue-600/15 border border-blue-500/30 font-semibold"
@@ -323,18 +305,14 @@ export default function Navbar() {
                   </a>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileMenuOpen(false);
-                    setActiveSection("contact");
-                    scrollToSection("#contact");
-                  }}
+                <a
+                  href="#contact"
+                  onClick={closeMenuOnNavigate}
                   className="min-h-[48px] w-full flex items-center justify-center gap-2 rounded-xl text-xs font-semibold tracking-wider uppercase bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/20 cursor-pointer"
                 >
                   Let&apos;s Connect
                   <ArrowUpRight className="w-4 h-4" />
-                </button>
+                </a>
               </div>
             </motion.div>
           )}

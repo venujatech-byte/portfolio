@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import ProjectVisual, { projectVisualLabel } from "@/components/ProjectVisual";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { projects } from "@/data/projects";
@@ -97,22 +97,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           </h1>
 
           {/* Project Visual Showcase */}
-          <div
-            className="relative w-full rounded-3xl overflow-hidden mb-8"
-            style={{
-              aspectRatio: "16/7",
-              background: "#050505",
-            }}
-          >
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-contain"
-              sizes="(max-width: 1024px) 100vw, 1000px"
-              priority
-            />
-          </div>
+          <figure className="mb-8 rounded-2xl border border-blue-200/10 bg-[#080c15] p-3 sm:p-4">
+            <figcaption className="mb-2 px-1 font-mono text-[0.68rem] text-slate-400">{projectVisualLabel(project)}</figcaption>
+            <ProjectVisual project={project} sizes="(max-width: 768px) 92vw, 880px" />
+          </figure>
 
           {/* Action Links Bar */}
           <div className="flex flex-wrap items-center gap-3 pb-8 mb-8">

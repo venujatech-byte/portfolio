@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
-import Image from "next/image";
+import { useEffect, useRef } from "react";
+import ProjectVisual, { projectVisualLabel } from "./ProjectVisual";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
 import {
   X,
   ExternalLink,
@@ -17,7 +16,6 @@ import {
 } from "lucide-react";
 import { Github } from "@/components/BrandIcons";
 import { Project } from "@/data/projects";
-import { useScrollEngine } from "@/components/motion/SmoothScrollEngine";
 
 interface ProjectModalProps {
   project: Project | null;
@@ -25,59 +23,35 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const { pause, resume } = useScrollEngine();
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-    };
-
-    if (project) {
-      document.body.style.overflow = "hidden";
-      pause();
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "unset";
-      resume();
-    }
-
+    const dialog = dialogRef.current;
+    if (!project || !dialog) return;
+    const opener = document.activeElement;
+    dialog.showModal();
+    closeRef.current?.focus({ preventScroll: true });
     return () => {
-      document.body.style.overflow = "unset";
-      resume();
-      window.removeEventListener("keydown", handleKeyDown);
+      if (dialog.open) dialog.close();
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true });
     };
-  }, [project, onClose, pause, resume]);
+  }, [project]);
 
   if (!project) return null;
 
   return (
-    <AnimatePresence>
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-project-title"
-        className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-6 md:p-10 overflow-y-auto"
-      >
-        {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-black/85 backdrop-blur-md"
-        />
-
-        {/* Modal / Bottom-Sheet Container */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 40 }}
-          transition={{ type: "spring", stiffness: 350, damping: 30 }}
-          className="relative w-full max-w-4xl h-[90dvh] sm:h-auto sm:max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl z-10 p-5 sm:p-7 md:p-9 border-t sm:border border-neutral-800 bg-[#080808] shadow-2xl shadow-black/90 scrollbar-none pb-8 sm:pb-9"
-        >
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="modal-project-title"
+      className="project-dialog"
+      onCancel={(event) => { event.preventDefault(); onClose(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <div data-lenis-prevent
+        className="project-swap relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-3xl border border-[#253450] bg-[#0b101b] p-5 text-slate-100 shadow-2xl sm:rounded-3xl sm:p-7 md:p-9">
           {/* Sticky Mobile Header with Easy-to-Tap ✕ Close Button */}
-          <div className="sticky top-0 z-30 -mt-2 -mx-2 px-2 pt-1 pb-3 mb-3 bg-[#080808]/95 backdrop-blur-md flex items-center justify-between border-b border-neutral-900 sm:border-0 sm:static sm:bg-transparent sm:p-0 sm:m-0 sm:mb-4">
+          <div className="sticky top-0 z-30 -mt-2 -mx-2 px-2 pt-1 pb-3 mb-3 bg-[#0b101b]/95 backdrop-blur-md flex items-center justify-between border-b border-neutral-900 sm:border-0 sm:static sm:bg-transparent sm:p-0 sm:m-0 sm:mb-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="chip py-0.5 px-3 text-xs bg-blue-500/10 border-blue-500/30 text-blue-400">
                 {project.category}
@@ -99,6 +73,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               type="button"
               onClick={onClose}
               className="min-h-[44px] min-w-[44px] p-2 rounded-xl text-neutral-400 hover:text-white transition-colors bg-neutral-900 border border-neutral-800 cursor-pointer flex items-center justify-center shrink-0 ml-2"
+              ref={closeRef}
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -112,17 +87,10 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.title}
           </h3>
 
-          {/* Visual Showcase */}
-          <div className="relative w-full aspect-video sm:aspect-[16/7] rounded-2xl overflow-hidden mb-6 z-10 bg-[#050505] border border-neutral-900">
-            <Image
-              src={project.image}
-              alt={project.title}
-              fill
-              className="object-contain"
-              sizes="(max-width: 768px) 100vw, 800px"
-              priority
-            />
-          </div>
+          <figure className="relative z-10 mb-6 rounded-2xl border border-blue-200/10 bg-[#080c15] p-3">
+            <figcaption className="mb-2 px-1 font-mono text-[0.68rem] text-slate-400">{projectVisualLabel(project)}</figcaption>
+            <ProjectVisual project={project} sizes="(max-width: 768px) 92vw, 800px" />
+          </figure>
 
           {/* Action Links Bar */}
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pb-6 mb-6 relative z-10 border-b border-neutral-900">
@@ -272,8 +240,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
           </div>
-        </motion.div>
       </div>
-    </AnimatePresence>
+    </dialog>
   );
 }

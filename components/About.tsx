@@ -1,9 +1,6 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
 import { motion } from "motion/react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Smartphone,
   Cpu,
@@ -13,17 +10,6 @@ import {
   Terminal,
 } from "lucide-react";
 import SpotlightCard from "@/components/motion/SpotlightCard";
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-export default function About() {
-  const stageWrapperRef = useRef<HTMLDivElement>(null);
-  const pinnedStageRef = useRef<HTMLDivElement>(null);
-  const progressFillRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const [activePillarIndex, setActivePillarIndex] = useState(0);
 
   const throughLine = [
     {
@@ -79,132 +65,7 @@ export default function About() {
     "Git & GitHub Workflows",
   ];
 
-  useEffect(() => {
-    const mm = gsap.matchMedia();
-
-    mm.add(
-      {
-        isDesktop: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
-        isMobileOrReduced: "(max-width: 1023px), (prefers-reduced-motion: reduce)",
-      },
-      (context) => {
-        const { isDesktop } = (context.conditions ?? {}) as {
-          isDesktop?: boolean;
-        };
-
-        if (
-          isDesktop &&
-          stageWrapperRef.current &&
-          pinnedStageRef.current
-        ) {
-          const count = throughLine.length;
-
-          // Explicit initial & z-index states using autoAlpha and hardware acceleration
-          cardsRef.current.forEach((card, i) => {
-            if (!card) return;
-            if (i === 0) {
-              gsap.set(card, {
-                autoAlpha: 1,
-                y: 0,
-                scale: 1,
-                zIndex: 2,
-                pointerEvents: "auto",
-                willChange: "transform, opacity",
-                backfaceVisibility: "hidden",
-              });
-            } else {
-              gsap.set(card, {
-                autoAlpha: 0,
-                y: 24,
-                scale: 0.97,
-                zIndex: 1,
-                pointerEvents: "none",
-                willChange: "transform, opacity",
-                backfaceVisibility: "hidden",
-              });
-            }
-          });
-
-          // Pinned timeline with slower, weighted scroll distance and graceful animations
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: stageWrapperRef.current,
-              start: "top 12%",
-              end: "+=520%",
-              pin: pinnedStageRef.current,
-              pinSpacing: true,
-              scrub: 1.4,
-              anticipatePin: 1,
-              invalidateOnRefresh: true,
-              snap: {
-                snapTo: 1 / (count - 1),
-                duration: { min: 0.35, max: 0.75 },
-                ease: "power2.out",
-              },
-              onUpdate: (self) => {
-                // Advance active pillar index accurately during the transition window
-                const currentSlot = self.progress * (count - 1);
-                const slotBase = Math.floor(currentSlot);
-                const slotFraction = currentSlot - slotBase;
-                const activeIdx = Math.min(
-                  count - 1,
-                  slotFraction >= 0.68 ? slotBase + 1 : slotBase
-                );
-                setActivePillarIndex(activeIdx);
-                if (progressFillRef.current) {
-                  gsap.set(progressFillRef.current, {
-                    scaleY: Math.max(1 / count, (self.progress * (count - 1) + 1) / count),
-                  });
-                }
-              },
-            },
-          });
-
-          // Build slower, non-overlapping dwell + transition steps
-          // Total timeline length: (count - 1) * 1.0 unit
-          for (let i = 0; i < count - 1; i++) {
-            const currentCard = cardsRef.current[i];
-            const nextCard = cardsRef.current[i + 1];
-
-            if (currentCard && nextCard) {
-              const slotStart = i * 1.0;
-              const fadeOutStart = slotStart + 0.52; // generous dwell time for reading
-              const fadeInStart = slotStart + 0.60;
-
-              tl.to(
-                currentCard,
-                {
-                  autoAlpha: 0,
-                  y: -30,
-                  scale: 0.94,
-                  zIndex: 1,
-                  pointerEvents: "none",
-                  duration: 0.40,
-                  ease: "power2.inOut",
-                },
-                fadeOutStart
-              ).to(
-                nextCard,
-                {
-                  autoAlpha: 1,
-                  y: 0,
-                  scale: 1,
-                  zIndex: 2,
-                  pointerEvents: "auto",
-                  duration: 0.40,
-                  ease: "power2.out",
-                },
-                fadeInStart
-              );
-            }
-          }
-        }
-      }
-    );
-
-    return () => mm.revert();
-  }, [throughLine.length]);
-
+export default function About() {
   return (
     <section id="about" className="py-20 sm:py-24 md:py-32 relative bg-black scroll-mt-20 lg:scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -279,154 +140,48 @@ export default function About() {
           </div>
         </motion.div>
 
-        {/* Pinned Split-Screen Stage: The Through-Line (Five Pillars) */}
-        <div ref={stageWrapperRef} className="relative pt-6">
-          <div
-            ref={pinnedStageRef}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start"
-          >
-            {/* Left Column: Fixed / Pinned Stage Context */}
-            <div className="lg:col-span-5">
-              <div className="flex items-center gap-3 mb-3">
-                <span className="w-8 h-[1px] bg-blue-600 inline-block" />
-                <span className="eyebrow">The Through-Line</span>
-              </div>
-              <h3 className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-snug mb-4">
-                Five Pillars Anchoring <br className="hidden sm:inline" />
-                <span className="text-blue-500">My Engineering Practice</span>
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-md mb-8">
-                A disciplined through-line bridging high-level interface design, distributed cloud APIs,
-                low-level edge silicon, and developer velocity.
-              </p>
-
-              {/* 5-Step Vertical Progress Rail */}
-              <div className="hidden lg:flex items-center gap-5">
-                <div className="w-1 h-36 rounded-full bg-neutral-900 overflow-hidden relative">
-                  <div
-                    ref={progressFillRef}
-                    className="w-full h-full bg-blue-600 rounded-full origin-top transition-transform duration-300"
-                    style={{ transform: "scaleY(0.2)", transformOrigin: "50% 0%" }}
-                  />
-                </div>
-                <div className="space-y-2">
-                  <div className="text-xs font-mono text-neutral-400">
-                    Pillar <span className="text-blue-400 font-bold text-sm">0{activePillarIndex + 1}</span>{" "}
-                    <span className="text-neutral-600">/</span> 0{throughLine.length}
-                  </div>
-                  <div className="text-xs font-semibold text-white tracking-wide">
-                    {throughLine[activePillarIndex]?.title}
-                  </div>
-                  <div className="inline-block px-2 py-0.5 rounded border border-blue-900/60 bg-blue-950/40 text-[10px] font-mono text-blue-400">
-                    {throughLine[activePillarIndex]?.tag}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Pinned Desktop Cross-Fade Deck / Mobile Vertical Stack */}
-            <div className="lg:col-span-7 relative">
-              {/* Desktop Container for Stacked Overlapping Cards */}
-              <div className="hidden lg:block relative min-h-[380px] w-full">
-                {throughLine.map((item, idx) => {
-                  const IconComp = item.icon;
-                  return (
-                    <div
-                      key={item.num}
-                      ref={(el) => {
-                        cardsRef.current[idx] = el;
-                      }}
-                      className="absolute inset-0 w-full"
-                    >
-                      <SpotlightCard
-                        className="p-8 group border-neutral-800 bg-neutral-950/90 shadow-2xl shadow-black/80"
-                        spotlightColor="rgba(37, 99, 235, 0.2)"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between mb-4">
-                            <div className="flex items-center gap-3">
-                              <span className="font-mono text-xs font-bold text-blue-500 tracking-wider">
-                                {item.num}
-                              </span>
-                              <span className="chip py-0.5 px-2.5 text-[11px] text-neutral-300 bg-neutral-900 border-neutral-800">
-                                {item.tag}
-                              </span>
-                            </div>
-                            <div className="p-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-blue-400">
-                              <IconComp className="w-5 h-5" />
-                            </div>
-                          </div>
-
-                          <h4 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3">
-                            {item.title}
-                          </h4>
-
-                          <p className="text-sm text-neutral-400 leading-relaxed">
-                            {item.summary}
-                          </p>
-
-                          <div className="mt-8 pt-6 border-t border-neutral-900 flex items-center justify-between text-xs font-mono text-neutral-500">
-                            <span>Precision &amp; Modularity</span>
-                            <span className="text-blue-500">Pillar 0{idx + 1} of 05</span>
-                          </div>
-                        </div>
-                      </SpotlightCard>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Mobile View: Clean Natural Stacked Cards with Fade-Up Reveals */}
-              <div className="block lg:hidden space-y-4">
-                {throughLine.map((item, idx) => {
-                  const IconComp = item.icon;
-                  return (
-                    <motion.div
-                      key={item.num}
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-30px" }}
-                      transition={{ duration: 0.45, delay: idx * 0.05 }}
-                    >
-                      <SpotlightCard
-                        className="p-5 sm:p-6 group hover:border-blue-600/30 transition-all duration-300"
-                        spotlightColor="rgba(37, 99, 235, 0.16)"
-                      >
-                        <div>
-                          <div className="flex items-center justify-between mb-3">
-                            <div className="flex items-center gap-2.5">
-                              <span className="font-mono text-xs font-bold text-blue-400 tracking-wider">
-                                {item.num}
-                              </span>
-                              <span className="chip py-0.5 px-2.5 text-[10px] text-neutral-300 bg-neutral-900 border-neutral-800">
-                                {item.tag}
-                              </span>
-                            </div>
-                            <div className="p-2 rounded-xl bg-neutral-900 border border-neutral-800 text-blue-400">
-                              <IconComp className="w-4 h-4" />
-                            </div>
-                          </div>
-
-                          <h4 className="text-base sm:text-lg font-bold text-white tracking-tight mb-2">
-                            {item.title}
-                          </h4>
-
-                          <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
-                            {item.summary}
-                          </p>
-
-                          <div className="mt-4 pt-4 border-t border-neutral-900 flex items-center justify-between text-[11px] font-mono text-neutral-500">
-                            <span>Pillar {item.num} of 05</span>
-                            <span className="text-blue-500 font-medium">Core Architecture</span>
-                          </div>
-                        </div>
-                      </SpotlightCard>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:items-start lg:gap-12 xl:gap-20">
+          <div className="lg:sticky lg:top-28">
+            <p className="eyebrow mb-4 flex items-center gap-3"><span className="rule-accent" />The Through-Line</p>
+            <h3 className="max-w-[15ch] text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl xl:text-5xl">
+              Five Pillars Anchoring <span className="text-blue-400">My Engineering Practice</span>
+            </h3>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-neutral-400">
+              A disciplined through-line bridging high-level interface design, distributed cloud APIs,
+              low-level edge silicon, and developer velocity.
+            </p>
+            <ol className="mt-7 hidden gap-1 border-l border-blue-500/20 pl-4 lg:grid" aria-label="Pillar index">
+              {throughLine.map((pillar) => (
+                <li key={pillar.num}>
+                  <a href={`#pillar-${pillar.num}`} className="group flex items-center gap-3 rounded-lg px-2 py-2 text-xs text-neutral-400 motion-safe:transition-colors hover:bg-blue-500/10 hover:text-white">
+                    <span className="font-mono text-blue-400">{pillar.num}</span>
+                    {pillar.title}
+                  </a>
+                </li>
+              ))}
+            </ol>
           </div>
+          <ol className="grid gap-3 sm:gap-4">
+            {throughLine.map(({ num, title, summary, tag, icon: Icon }) => (
+              <li key={num} id={`pillar-${num}`} className="scroll-mt-28">
+                <SpotlightCard className="pillar-card">
+                  <div className="grid grid-cols-[auto_1fr] items-start gap-3.5 sm:gap-5">
+                    <div className="grid size-10 place-content-center rounded-xl bg-blue-400/10 text-blue-300 sm:size-12">
+                      <Icon aria-hidden="true" className="size-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="mb-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[0.68rem] font-mono uppercase tracking-wide">
+                        <span className="text-blue-300">{num} / 05</span>
+                        <span className="text-neutral-500">{tag}</span>
+                      </div>
+                      <h4 className="text-base font-semibold tracking-tight text-white sm:text-lg">{title}</h4>
+                      <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">{summary}</p>
+                    </div>
+                  </div>
+                </SpotlightCard>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
