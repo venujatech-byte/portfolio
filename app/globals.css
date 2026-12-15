@@ -340,3 +340,15 @@ main #hero { scroll-margin-top: 0; }
 @media (min-width: 48rem) {
   .method-phase { grid-template-columns: minmax(10rem, .82fr) repeat(2, minmax(0, 1fr)); gap: clamp(1.1rem, 3vw, 2.25rem); }
 }
+
+/* Desktop story length is added only when the complete stage fits above the fold. */
+.case-study-panel { top: calc(var(--portfolio-nav-height) + .5rem); }
+.case-study-travel, .case-study-hint { display: none; }
+@media (min-width: 76rem) and (min-height: 40rem) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .case-study-track[data-scroll-chapters] .case-study-panel { position: sticky; z-index: 1; }
+  .case-study-track[data-scroll-chapters] .case-study-travel {
+    display: block;
+    height: calc(var(--case-study-steps) * clamp(8rem, 22svh, 13rem));
+  }
+  .case-study-track[data-scroll-chapters] .case-study-hint { display: inline; }
+}

@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Palette, Users } from "lucide-react";
 import { Github } from "@/components/BrandIcons";
 import type { Project } from "@/data/projects";
 import ProjectVisual, { projectVisualLabel } from "./ProjectVisual";
+import { useScrollEngine } from "./motion/SmoothScrollEngine";
+import { useScrollChapters } from "./motion/useScrollChapters";
 
 const accents = { blue: "#2563eb", emerald: "#047857", amber: "#92400e" };
 
@@ -36,12 +38,23 @@ function FedoraPreview() {
 
 const counter = (index: number) => String(index).padStart(2, "0");
 
-export default function ProjectShowcase({ projects, onInspect }: {
+export default function ProjectShowcase({ projects, onInspect, paused }: {
   projects: Project[];
   onInspect: (project: Project) => void;
+  paused: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const choices = useRef<HTMLDivElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
+  const { scrollTo } = useScrollEngine();
+  const positionFor = useScrollChapters(track, panel, projects.length, paused, setIndex);
+
+  function select(next: number) {
+    setIndex(next);
+    const y = positionFor.current(next);
+    if (y !== null) scrollTo(y, { immediate: true, offset: 0 });
+  }
   const active = projects[index] ?? projects[0];
   const position = projects[index] ? index : 0;
   useEffect(() => {
@@ -59,17 +72,23 @@ export default function ProjectShowcase({ projects, onInspect }: {
   const fedora = active.id === "fedora-theme-tailor";
 
   return (
-    <div className="project-showcase">
+    <div ref={track} className="case-study-track"
+      style={{ "--case-study-steps": projects.length - 1 } as CSSProperties}>
+    <div ref={panel} className="project-showcase case-study-panel">
       <div className="flex items-center justify-between gap-3">
-        <span className="eyebrow text-blue-300">Case study index</span>
+        <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1">
+          <span className="eyebrow text-blue-300">Case study index</span>
+          <span className="case-study-hint text-xs text-neutral-400">Scroll to browse, or choose a project.</span>
+          <a href="#catalog-title" className="case-study-hint rounded text-xs text-blue-300 hover:text-white">Skip to catalog</a>
+        </div>
         <div className="flex shrink-0 items-center gap-2">
           <span className="mr-1 font-mono text-[0.7rem] text-neutral-400">{counter(position + 1)} / {counter(projects.length)}</span>
           {projects.length > 1 && (
             <>
               <button type="button" aria-label="Previous project" className="project-step"
-                onClick={() => setIndex((position + projects.length - 1) % projects.length)}><ArrowLeft aria-hidden="true" className="size-4" /></button>
+                onClick={() => select((position + projects.length - 1) % projects.length)}><ArrowLeft aria-hidden="true" className="size-4" /></button>
               <button type="button" aria-label="Next project" className="project-step"
-                onClick={() => setIndex((position + 1) % projects.length)}><ArrowRight aria-hidden="true" className="size-4" /></button>
+                onClick={() => select((position + 1) % projects.length)}><ArrowRight aria-hidden="true" className="size-4" /></button>
             </>
           )}
         </div>
@@ -79,7 +98,7 @@ export default function ProjectShowcase({ projects, onInspect }: {
         <div ref={choices} role="group" aria-label="Choose a project" className="project-choices project-index">
           {projects.map((project, i) => (
             <button key={project.id} type="button" aria-pressed={i === position}
-              aria-controls="project-stage" onClick={() => setIndex(i)}
+              aria-controls="project-stage" onClick={() => select(i)}
               className="project-select project-index-entry">
               <span aria-hidden="true" className="mr-1.5 font-mono text-[0.65rem] opacity-70">{counter(i + 1)}</span>
               {project.title.split(" – ")[0]}
@@ -130,6 +149,8 @@ export default function ProjectShowcase({ projects, onInspect }: {
         </div>
       </article>
       </div>
+    </div>
+    <div className="case-study-travel" aria-hidden="true" />
     </div>
   );
 }

@@ -61,7 +61,7 @@ export default function Projects() {
         </div>
 
         {showcase.length > 0 ? (
-          <ProjectShowcase key={`${activeFilter}:${selectedSkill ?? ""}`} projects={showcase} onInspect={setSelectedProject} />
+          <ProjectShowcase key={`${activeFilter}:${selectedSkill ?? ""}`} projects={showcase} onInspect={setSelectedProject} paused={selectedProject !== null} />
         ) : (
           <div className="project-showcase grid justify-items-center gap-3 py-10 text-center">
             <Layers aria-hidden="true" className="size-7 text-blue-300" />
@@ -72,7 +72,7 @@ export default function Projects() {
 
         <div className="mt-9 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-xl font-semibold tracking-tight text-white">Project catalog</h3>
+            <h3 id="catalog-title" tabIndex={-1} className="scroll-mt-[calc(var(--portfolio-nav-height)+1rem)] text-xl font-semibold tracking-tight text-white">Project catalog</h3>
             <p className="mt-1 text-sm text-slate-400">{filtered.length} of {projects.length} projects</p>
           </div>
           <button type="button" onClick={() => setShowCatalog(!showCatalog)} aria-controls="project-catalog"
