@@ -268,7 +268,7 @@ main #hero { scroll-margin-top: 0; }
   min-height: clamp(16rem, 65vw, 30rem);
   overflow: hidden;
   border-radius: 1.45rem;
-  background: #101318;
+  background: #030405;
 }
 .hero-portrait::after {
   content: "";
@@ -280,7 +280,7 @@ main #hero { scroll-margin-top: 0; }
 .hero-portrait img { transform: scale(1.12); transform-origin: 0 58%; }
 @media (max-width: 39.999rem) {
   .hero-portrait { min-height: clamp(17.5rem, 72vw, 24rem); }
-  .hero-portrait img { transform: translateX(6%) scale(1.33); }
+  .hero-portrait img { transform: translateX(6%) scale(1.33); transform-origin: 0 21%; }
 }
 .hero-copy { min-width: 0; }
 @media (min-width: 40rem) {
