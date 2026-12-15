@@ -1,11 +1,9 @@
-"use client";
-
-import { motion } from "motion/react";
 import {
   FolderGit2,
   ArrowUpRight,
 } from "lucide-react";
 import { Github } from "@/components/BrandIcons";
+import ReadingLead from "./ReadingLead";
 
 export default function GithubSection() {
   const verifiedRepositories = [
@@ -84,58 +82,30 @@ export default function GithubSection() {
   ];
 
   return (
-    <section id="github" className="py-20 sm:py-24 md:py-32 relative bg-black scroll-mt-20 lg:scroll-mt-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="surface-card p-5 sm:p-10 md:p-16 relative overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12">
-            <div className="lg:col-span-8">
-              <div className="flex items-center gap-3 mb-4">
-                <span className="rule-accent" />
-                <span className="eyebrow">07 — Open Source Repositories</span>
-              </div>
-              <h2 className="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.05]">
-                Verified Code on <span className="text-blue-500">GitHub</span>
-              </h2>
-              <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mt-4 max-w-2xl">
-                Inspect public repositories spanning responsive web platforms, native Rust desktop utilities, Linux container runtimes, and embedded IoT firmware on{" "}
-                <span className="text-blue-400 font-mono font-medium">github.com/venujatech-byte</span>.
-              </p>
-            </div>
+    <section id="github" aria-labelledby="github-title" className="relative bg-black py-20 sm:py-24 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <ReadingLead id="github-title" eyebrow="07 · Open Source Repositories"
+          title={<>Verified Code on <span className="text-blue-400">GitHub</span></>}>
+          <p>
+            Inspect public repositories spanning responsive web platforms, native Rust desktop utilities, Linux container runtimes, and embedded IoT firmware on{" "}
+            <span className="break-words font-mono font-medium text-blue-400">github.com/venujatech-byte</span>.
+          </p>
+          <a href="https://github.com/venujatech-byte" target="_blank" rel="noopener noreferrer"
+            className="project-inspect mt-3">
+            <Github className="size-4" /> Explore My GitHub <ArrowUpRight aria-hidden="true" className="size-4" />
+          </a>
+        </ReadingLead>
 
-            <div className="lg:col-span-4 flex lg:justify-end">
-              <a
-                href="https://github.com/venujatech-byte"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto justify-center group inline-flex items-center gap-2 rounded-full px-7 py-3.5 bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs tracking-[0.16em] uppercase transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl shadow-blue-600/25"
-              >
-                <Github className="w-4 h-4" />
-                Explore My GitHub
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Featured Repository Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {verifiedRepositories.map((repo, idx) => (
-              <motion.a
-                key={repo.name}
-                href={repo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                whileHover={{ y: -5, transition: { duration: 0.25 } }}
-                transition={{ duration: 0.6, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-                className="p-4 sm:p-6 rounded-2xl bg-neutral-950/80 hover:bg-neutral-900 border border-neutral-900 hover:border-blue-600/40 transition-all duration-300 group flex flex-col justify-between"
-              >
+        <ul className="reading-list grid grid-cols-1 gap-3 md:grid-cols-2" aria-label="Verified GitHub repositories">
+          {verifiedRepositories.map((repo) => (
+            <li key={repo.name} className="reading-reveal min-w-0">
+              <a href={repo.url} target="_blank" rel="noopener noreferrer"
+                className="repo-card group flex h-full flex-col justify-between rounded-2xl p-4 sm:p-6">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2.5 font-mono text-sm font-semibold text-white group-hover:text-blue-400 transition-colors">
+                    <div className="flex items-center gap-2.5 font-mono text-sm font-semibold text-white group-hover:text-blue-400 transition-colors min-w-0 break-words">
                       <FolderGit2 className="w-4 h-4 text-blue-400 shrink-0" />
-                      <span>{repo.name}</span>
+                      <span className="min-w-0 break-all">{repo.name}</span>
                     </div>
                     <ArrowUpRight className="w-4 h-4 text-neutral-600 group-hover:text-blue-400 transition-colors" />
                   </div>
@@ -144,7 +114,7 @@ export default function GithubSection() {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between pt-4 border-t border-neutral-900 text-xs text-neutral-400 font-mono">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400 font-mono">
                   <div className="flex items-center gap-2">
                     <span className={`w-2 h-2 rounded-full ${repo.langColor}`} />
                     <span>{repo.language}</span>
@@ -153,10 +123,10 @@ export default function GithubSection() {
                     {repo.tag}
                   </span>
                 </div>
-              </motion.a>
-            ))}
-          </div>
-        </div>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

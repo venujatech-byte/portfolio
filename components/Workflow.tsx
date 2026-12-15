@@ -1,4 +1,5 @@
 import { ArrowDownRight, ArrowUpRight, CircuitBoard, Code2 } from "lucide-react";
+import ReadingLead from "./ReadingLead";
 
 const phases = [
   {
@@ -27,22 +28,17 @@ export default function Workflow() {
   return (
     <section id="workflow" aria-labelledby="workflow-title" className="bg-black py-20 sm:py-24 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="method-intro gap-6 lg:grid lg:grid-cols-[1.4fr_1fr] lg:items-end">
-          <div>
-            <p className="eyebrow flex items-center gap-3"><span className="rule-accent" />06 · Engineering Methodology</p>
-            <h2 id="workflow-title" className="mt-4 text-[clamp(2.6rem,6vw,6rem)] font-semibold leading-[.94] tracking-[-.065em] text-white">
-              From idea<br className="hidden sm:block" /> to <span className="text-blue-400">working system.</span>
-            </h2>
-          </div>
-          <p className="mt-5 max-w-md pb-1 text-base leading-relaxed text-neutral-400 lg:mt-0">
+        <ReadingLead id="workflow-title" eyebrow="06 · Engineering Methodology"
+          title={<>From idea to <span className="text-blue-400">working system.</span></>}>
+          <p>
             Web apps and embedded devices need different tools. I follow the same process for both:
             define what success looks like, build the core, test failure cases, then deploy.
           </p>
-        </div>
+        </ReadingLead>
 
-        <ol className="method-board mt-9 sm:mt-12" aria-label="Four phases of engineering">
+        <ol className="method-board reading-list" aria-label="Four phases of engineering">
           {phases.map((phase, index) => (
-            <li key={phase.title} className="method-phase">
+            <li key={phase.title} className="method-phase reading-reveal">
               <div className="min-w-0">
                 <p className="mb-2 flex items-center gap-2 font-mono text-[11px] text-blue-300">
                   0{index + 1} / 04 <ArrowDownRight aria-hidden="true" className="size-3.5" />

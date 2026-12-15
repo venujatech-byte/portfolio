@@ -352,3 +352,32 @@ main #hero { scroll-margin-top: 0; }
   }
   .case-study-track[data-scroll-chapters] .case-study-hint { display: inline; }
 }
+
+/* Methodology and repositories share a heading and a naturally flowing list. */
+.reading-list { margin-top: clamp(1.2rem, 3vw, 2rem); }
+.repo-card { background: #101319; transition: background .18s; }
+.repo-card:hover, .repo-card:focus-visible { background: #151d29; }
+@media (min-width: 64rem) and (min-height: 37rem) and (prefers-reduced-motion: no-preference) {
+  .reading-lead {
+    position: sticky;
+    top: var(--portfolio-nav-height);
+    z-index: 2;
+    background: #000;
+    padding-block: 1rem;
+    box-shadow: 0 .75rem 1.25rem #000c;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reading-reveal {
+      animation: reading-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+    .reading-reveal:focus-within { animation: none; }
+  }
+}
+@keyframes reading-arrival {
+  from { opacity: .68; translate: 0 .65rem; }
+  to { opacity: 1; translate: 0 0; }
+}
