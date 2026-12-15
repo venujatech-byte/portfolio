@@ -37,11 +37,10 @@ export default function Projects() {
         <div className="mb-7">
           <p className="eyebrow mb-4 flex items-center gap-3"><span className="rule-accent" />03 — Featured Work</p>
           <h2 className="text-3xl font-bold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
-            Selected Projects &amp; <span className="text-blue-400">Systems</span>
+            Selected <span className="text-blue-400">work.</span>
           </h2>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-neutral-400 sm:text-base">
-            Real software and hardware projects spanning full-stack web platforms,
-            embedded microcontrollers, desktop productivity tools, and cloud alerting pipelines.
+            A closer look at what I built, the part I owned, and how each system fits together.
           </p>
         </div>
 
@@ -71,9 +70,9 @@ export default function Projects() {
           </div>
         )}
 
-        <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+        <div className="mt-9 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-xl font-semibold tracking-tight text-white">All Engineering Systems &amp; Projects</h3>
+            <h3 className="text-xl font-semibold tracking-tight text-white">Project catalog</h3>
             <p className="mt-1 text-sm text-slate-400">{filtered.length} of {projects.length} projects</p>
           </div>
           <button type="button" onClick={() => setShowCatalog(!showCatalog)} aria-controls="project-catalog"

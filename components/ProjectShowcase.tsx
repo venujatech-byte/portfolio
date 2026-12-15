@@ -16,7 +16,7 @@ function FedoraPreview() {
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <span className="flex gap-2 text-xs font-semibold"><Palette aria-hidden="true" className="size-4" />GTK theme sample</span>
         <button type="button" aria-pressed={dark} onClick={() => setDark(!dark)}
-          className="min-h-9 rounded-lg border border-current/25 px-2.5 text-xs font-semibold">Dark mode</button>
+          className="min-h-9 rounded-lg bg-white/10 px-2.5 text-xs font-semibold">Dark mode</button>
       </div>
       <div className="mb-3 rounded-lg p-3 text-sm font-semibold text-white" style={{ backgroundColor: accents[accent] }}>
         GTK accent: {accent}
@@ -24,7 +24,7 @@ function FedoraPreview() {
       <div role="group" aria-label="GTK accent color" className="flex flex-wrap gap-2">
         {(Object.keys(accents) as (keyof typeof accents)[]).map((color) => (
           <button key={color} type="button" aria-pressed={color === accent} onClick={() => setAccent(color)}
-            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-current/25 px-2.5 text-xs capitalize ${color === accent ? "font-semibold ring-1 ring-current" : ""}`}>
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-white/10 px-2.5 text-xs capitalize ${color === accent ? "font-semibold bg-white/20" : ""}`}>
             <span aria-hidden="true" className="size-2.5 rounded-full" style={{ backgroundColor: accents[color] }} />
             {color}
           </button>
@@ -54,14 +54,14 @@ export default function ProjectShowcase({ projects, onInspect }: {
     else if (current.right > bounds.right) rail.scrollLeft += current.right - bounds.right + 4;
   }, [position]);
   if (!active) return null;
-  const visibleTech = active.technologies.slice(0, 5);
+  const visibleTech = active.technologies.slice(0, 4);
   const remainingTech = active.technologies.length - visibleTech.length;
   const fedora = active.id === "fedora-theme-tailor";
 
   return (
     <div className="project-showcase">
       <div className="flex items-center justify-between gap-3">
-        <span className="eyebrow text-blue-300">Project showcase</span>
+        <span className="eyebrow text-blue-300">Case study index</span>
         <div className="flex shrink-0 items-center gap-2">
           <span className="mr-1 font-mono text-[0.7rem] text-neutral-400">{counter(position + 1)} / {counter(projects.length)}</span>
           {projects.length > 1 && (
@@ -74,12 +74,13 @@ export default function ProjectShowcase({ projects, onInspect }: {
           )}
         </div>
       </div>
+      <div className={projects.length > 1 ? "workbench" : "workbench workbench-single"}>
       {projects.length > 1 && (
-        <div ref={choices} role="group" aria-label="Choose a project" className="project-choices mt-3">
+        <div ref={choices} role="group" aria-label="Choose a project" className="project-choices project-index">
           {projects.map((project, i) => (
             <button key={project.id} type="button" aria-pressed={i === position}
               aria-controls="project-stage" onClick={() => setIndex(i)}
-              className="project-select">
+              className="project-select project-index-entry">
               <span aria-hidden="true" className="mr-1.5 font-mono text-[0.65rem] opacity-70">{counter(i + 1)}</span>
               {project.title.split(" – ")[0]}
             </button>
@@ -88,17 +89,17 @@ export default function ProjectShowcase({ projects, onInspect }: {
       )}
       <p role="status" className="sr-only">{active.title}, project {position + 1} of {projects.length}</p>
       <article id="project-stage" aria-labelledby="project-stage-title" key={active.id}
-        className="project-swap mt-5 grid min-w-0 items-start gap-6 border-t border-blue-200/10 pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] xl:gap-9">
+        className="project-swap project-stage grid min-w-0 items-start gap-5">
         <div className="min-w-0">
           <div className="mb-3 flex flex-wrap gap-x-3 gap-y-1 text-[0.69rem] font-mono text-blue-300">
             <span>{active.category}</span>
             {active.badge && <span className="text-slate-400">{active.badge}</span>}
           </div>
-          <h3 id="project-stage-title" className="text-2xl font-semibold leading-[1.12] tracking-tight text-white sm:text-[1.85rem]">{active.title}</h3>
+          <h3 id="project-stage-title" className="text-2xl font-semibold leading-[1.12] tracking-tight text-white sm:text-3xl xl:text-4xl">{active.title}</h3>
           {active.role && <p className="mt-3 flex items-start gap-2 text-xs font-medium text-blue-200"><Users aria-hidden="true" className="size-4 shrink-0" />{active.role}</p>}
           <p className="mt-3 text-sm leading-relaxed text-slate-300">{active.shortDescription}</p>
           <ul aria-label="Core technologies" className="mt-4 flex flex-wrap gap-1.5">
-            {visibleTech.map((tech) => <li key={tech} className="chip bg-[#111a2b] border-blue-200/10">{tech}</li>)}
+            {visibleTech.map((tech) => <li key={tech} className="chip bg-[#111a2b]">{tech}</li>)}
             {remainingTech > 0 && <li><button type="button" onClick={() => onInspect(active)} className="chip text-blue-300">+{remainingTech} more</button></li>}
           </ul>
           <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -115,10 +116,10 @@ export default function ProjectShowcase({ projects, onInspect }: {
             ))}
           </div>
         </div>
-        <div className="min-w-0 rounded-2xl border border-blue-200/10 bg-[#080c15] p-2.5 sm:p-3 lg:self-center">
+        <div className="project-preview min-w-0 rounded-2xl bg-[#080c15] p-2.5 sm:p-3">
           <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1 text-[0.67rem] font-mono text-slate-400">
             <span className="text-blue-200">{fedora ? "Interactive preview" : projectVisualLabel(active)}</span>
-            <span className="text-slate-500">Project preview</span>
+
           </div>
           {fedora ? <FedoraPreview /> : (
             <button type="button" aria-label={`Inspect ${active.title}`} onClick={() => onInspect(active)}
@@ -128,6 +129,7 @@ export default function ProjectShowcase({ projects, onInspect }: {
           )}
         </div>
       </article>
+      </div>
     </div>
   );
 }

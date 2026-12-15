@@ -8,7 +8,7 @@ export default function ProjectCard({ project, onSelect }: {
   onSelect: (project: Project) => void;
 }) {
   return (
-    <article className="flex h-full min-w-0 flex-col rounded-2xl border border-[#202b40] bg-[#0b101b] p-5 sm:p-6">
+    <article className="flex h-full min-w-0 flex-col project-catalog-card rounded-2xl bg-[#0b101b] p-5 sm:p-6">
       <p className="mb-2 font-mono text-[0.69rem] text-blue-300">{project.category}</p>
       <h4 className="text-base font-semibold tracking-tight text-white sm:text-lg">{project.title}</h4>
       <p className="mt-2 grow text-sm leading-relaxed text-slate-400">{project.shortDescription}</p>

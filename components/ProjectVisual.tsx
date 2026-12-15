@@ -30,7 +30,7 @@ export default function ProjectVisual({ project, sizes }: { project: Project; si
     <div className="project-diagram">
       <ol aria-label="Architecture stages" className="grid gap-2 min-[860px]:grid-cols-3">
         {steps.map((step, i) => (
-          <li key={step} className="relative flex min-w-0 items-center gap-3 rounded-xl border border-blue-400/10 bg-[#10182a] px-3 py-2.5 text-xs font-medium text-slate-200 min-[860px]:block">
+          <li key={step} className="relative flex min-w-0 items-center gap-3 rounded-xl bg-[#10182a] px-3 py-2.5 text-xs font-medium text-slate-200 min-[860px]:block">
             <span className="shrink-0 font-mono text-[0.65rem] text-blue-300 min-[860px]:mb-1.5 min-[860px]:block">0{i + 1}</span>
             <span>{step}</span>
             {i < steps.length - 1 && (

@@ -150,7 +150,6 @@ li:target > .pillar-card {
 
 .project-showcase {
   padding: clamp(0.9rem, 2.5vw, 2rem);
-  border: 1px solid #263650;
   border-radius: 1.45rem;
   background: radial-gradient(ellipse at top right, #132449, transparent 65%), #0a0f1b;
 }
@@ -168,7 +167,7 @@ li:target > .pillar-card {
   align-items: center;
   justify-content: center;
   gap: .42rem;
-  border: 1px solid #293955;
+  border: 0;
   border-radius: .65rem;
   padding: .42rem .65rem;
   cursor: pointer;
@@ -177,20 +176,18 @@ li:target > .pillar-card {
   font-size: .75rem;
   line-height: 1.25;
   font-weight: 550;
-  transition: border-color .18s, color .18s, background .18s;
+  transition: color .18s, background .18s;
 }
 .project-step { min-width: 2.5rem; padding-inline: .45rem; }
 .project-select:hover, .project-step:hover, .project-link:hover {
-  border-color: #486ba9;
   background: #18294a;
   color: #fff;
 }
 .project-select[aria-pressed="true"] {
-  border-color: #5079bd;
   background: #1e3a69;
   color: #fff;
 }
-.project-inspect { background: #2563eb; border-color: #447cff; color: #fff; }
+.project-inspect { background: #2563eb; color: #fff; }
 .project-inspect:hover { background: #1d4ed8; }
 :where(main, header, footer) :is(a, button):focus-visible {
   outline: 2px solid #91bdff;
@@ -293,4 +290,22 @@ main #hero { scroll-margin-top: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy { animation: project-arrival .45s cubic-bezier(.2,.75,.3,1) both; }
+}
+
+/* Selected work: navigation and the case study share one unoutlined surface. */
+.workbench { display: grid; gap: .9rem; margin-top: .9rem; }
+.project-stage { padding: clamp(.95rem, 2.1vw, 1.55rem); border-radius: 1.15rem; background: #0a1120; }
+.project-index { align-self: start; padding: .3rem; gap: .3rem; }
+.project-index-entry { justify-content: flex-start; text-align: start; min-height: 2.75rem; }
+.project-index-entry:not([aria-pressed="true"]) { background: transparent; }
+.project-index-entry:hover { background: #172643; }
+.project-showcase .chip, .project-catalog-card .chip, .project-dialog .chip { border: 0; }
+.project-preview { align-self: start; }
+@media (min-width: 64rem) {
+  .workbench:not(.workbench-single) { grid-template-columns: minmax(9.35rem, 17%) minmax(0, 1fr); }
+  .project-index { display: grid; }
+}
+@media (min-width: 76rem) {
+  .project-stage { grid-template-columns: minmax(0, 1fr) minmax(0, .98fr); }
+  .project-preview { align-self: center; }
 }

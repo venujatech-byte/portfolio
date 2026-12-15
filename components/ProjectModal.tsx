@@ -49,20 +49,20 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
     >
       <div data-lenis-prevent
-        className="project-swap relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-3xl border border-[#253450] bg-[#0b101b] p-5 text-slate-100 shadow-2xl sm:rounded-3xl sm:p-7 md:p-9">
+        className="project-swap relative w-full max-w-4xl max-h-[90dvh] overflow-y-auto overscroll-contain rounded-t-3xl bg-[#0b101b] p-5 text-slate-100 shadow-2xl sm:rounded-3xl sm:p-7 md:p-9">
           {/* Sticky Mobile Header with Easy-to-Tap ✕ Close Button */}
-          <div className="sticky top-0 z-30 -mt-2 -mx-2 px-2 pt-1 pb-3 mb-3 bg-[#0b101b]/95 backdrop-blur-md flex items-center justify-between border-b border-neutral-900 sm:border-0 sm:static sm:bg-transparent sm:p-0 sm:m-0 sm:mb-4">
+          <div className="sticky top-0 z-30 -mt-2 -mx-2 px-2 pt-1 pb-3 mb-3 bg-[#0b101b]/95 backdrop-blur-md flex items-center justify-between sm:static sm:bg-transparent sm:p-0 sm:m-0 sm:mb-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="chip py-0.5 px-3 text-xs bg-blue-500/10 border-blue-500/30 text-blue-400">
+              <span className="chip py-0.5 px-3 text-xs bg-blue-500/10 text-blue-400">
                 {project.category}
               </span>
               {project.badge && (
-                <span className="chip py-0.5 px-3 text-xs bg-blue-500/10 border-blue-500/30 text-blue-400">
+                <span className="chip py-0.5 px-3 text-xs bg-blue-500/10 text-blue-400">
                   {project.badge}
                 </span>
               )}
               {project.role && (
-                <span className="chip py-0.5 px-3 text-xs bg-emerald-500/10 border-emerald-500/30 text-emerald-400 gap-1.5">
+                <span className="chip py-0.5 px-3 text-xs bg-emerald-500/10 text-emerald-400 gap-1.5">
                   <Users className="w-3 h-3" />
                   Role: {project.role}
                 </span>
@@ -72,7 +72,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] min-w-[44px] p-2 rounded-xl text-neutral-400 hover:text-white transition-colors bg-neutral-900 border border-neutral-800 cursor-pointer flex items-center justify-center shrink-0 ml-2"
+              className="min-h-[44px] min-w-[44px] p-2 rounded-xl text-neutral-400 hover:text-white transition-colors bg-neutral-900 cursor-pointer flex items-center justify-center shrink-0 ml-2"
               ref={closeRef}
               aria-label="Close modal"
             >
@@ -87,13 +87,13 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.title}
           </h3>
 
-          <figure className="relative z-10 mb-6 rounded-2xl border border-blue-200/10 bg-[#080c15] p-3">
+          <figure className="relative z-10 mb-6 rounded-2xl bg-[#080c15] p-3">
             <figcaption className="mb-2 px-1 font-mono text-[0.68rem] text-slate-400">{projectVisualLabel(project)}</figcaption>
             <ProjectVisual project={project} sizes="(max-width: 768px) 92vw, 800px" />
           </figure>
 
           {/* Action Links Bar */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pb-6 mb-6 relative z-10 border-b border-neutral-900">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pb-6 mb-6 relative z-10">
             {project.links.map((link) => {
               if (link.type === "details") return null;
               return (
@@ -105,7 +105,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all hover:scale-105 active:scale-95 ${
                     link.primary
                       ? "text-white bg-blue-600 hover:bg-blue-500 shadow-md shadow-blue-600/20"
-                      : "text-neutral-300 hover:text-white bg-neutral-900 border border-neutral-800"
+                      : "text-neutral-300 hover:text-white bg-neutral-900"
                   }`}
                 >
                   {link.type === "live" ? (
@@ -119,7 +119,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             })}
             <Link
               href={`/projects/${project.slug}`}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors w-full sm:w-auto sm:ml-auto justify-center bg-blue-600/10 border border-blue-500/20"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors w-full sm:w-auto sm:ml-auto justify-center bg-blue-600/10"
             >
               Open dedicated page
               <ArrowRight className="w-3.5 h-3.5" />
@@ -141,7 +141,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             {(project.problem || project.solution) && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {project.problem && (
-                  <div className="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20">
+                  <div className="p-4 rounded-2xl bg-amber-500/5">
                     <h5 className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-2 font-mono flex items-center gap-1.5">
                       <ShieldAlert className="w-3.5 h-3.5" /> The Engineering Challenge
                     </h5>
@@ -151,7 +151,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   </div>
                 )}
                 {project.solution && (
-                  <div className="p-4 rounded-2xl bg-blue-500/5 border border-blue-500/20">
+                  <div className="p-4 rounded-2xl bg-blue-500/5">
                     <h5 className="text-xs font-bold text-blue-400 uppercase tracking-wider mb-2 font-mono flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5" /> The Solution
                     </h5>
@@ -192,7 +192,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   {project.features.map((feat, i) => (
                     <div
                       key={i}
-                      className="flex items-start gap-2.5 text-xs text-neutral-400 p-3 rounded-xl bg-neutral-950 border border-neutral-900"
+                      className="flex items-start gap-2.5 text-xs text-neutral-400 p-3 rounded-xl bg-neutral-950"
                     >
                       <CheckCircle2 className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
@@ -209,7 +209,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                   <Layers className="w-3.5 h-3.5 text-blue-400" />
                   Development Process &amp; Milestones
                 </h4>
-                <div className="space-y-2.5 p-4 rounded-2xl bg-neutral-950 border border-neutral-900">
+                <div className="space-y-2.5 p-4 rounded-2xl bg-neutral-950">
                   {project.process.map((step, i) => (
                     <div key={i} className="flex items-start gap-3 text-xs">
                       <span className="w-5 h-5 rounded-full bg-blue-500/20 text-blue-400 font-mono text-xs flex items-center justify-center shrink-0">
@@ -232,7 +232,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1.5 rounded-lg text-xs font-mono text-blue-300 bg-blue-600/10 border border-blue-500/25"
+                    className="px-3 py-1.5 rounded-lg text-xs font-mono text-blue-300 bg-blue-600/10"
                   >
                     {tech}
                   </span>
