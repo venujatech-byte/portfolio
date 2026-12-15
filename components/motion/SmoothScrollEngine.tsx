@@ -47,11 +47,16 @@ export default function SmoothScrollEngine({
   const progressBarRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // A direct hash can be missed while scroll libraries initialize. Only
-    // restore it if the browser is still at the top after the first layout.
-    const anchor = document.getElementById(window.location.hash.slice(1));
+    // Reapply a fresh direct link after measuring layout. Avoid interfering
+    // with restored scroll positions on back/forward (or ordinary reloads).
+    const hash = window.location.hash;
+    const anchor = document.getElementById(hash.slice(1));
+    const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const restoreHash = window.requestAnimationFrame(() => {
-      if (anchor && window.scrollY <= 1) anchor.scrollIntoView({ behavior: "instant" });
+      if (anchor && hash === window.location.hash && navigation?.type !== "back_forward"
+          && (navigation?.type === "navigate" || window.scrollY <= 1)) {
+        anchor.scrollIntoView({ behavior: "instant" });
+      }
     });
 
     // Respect user's motion preferences

@@ -78,7 +78,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} scroll-smooth dark bg-black`}
+      className={`${geistSans.variable} ${geistMono.variable} dark bg-black`}
     >
       <body className="min-h-screen bg-black text-zinc-100 antialiased selection:bg-blue-600 selection:text-white relative">
         <SmoothScrollProvider>
