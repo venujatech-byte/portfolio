@@ -255,7 +255,8 @@ li:target > .pillar-card {
 }
 
 /* The fixed header, mobile drawer, hero and deep links share one top inset. */
-:root { --portfolio-nav-height: 4.75rem; }
+:root { --portfolio-nav-height: 3.5rem; }
+.portfolio-nav { background: #08090c; }
 .portfolio-nav-row { min-height: var(--portfolio-nav-height); }
 main section[id] { scroll-margin-top: calc(var(--portfolio-nav-height) + 1rem); }
 main #hero { scroll-margin-top: 0; }
@@ -284,13 +285,23 @@ main #hero { scroll-margin-top: 0; }
 }
 .hero-copy { min-width: 0; }
 @media (min-width: 40rem) {
-  :root { --portfolio-nav-height: 5.2rem; }
   .hero-layout { padding-inline: 2rem; }
 }
 @media (min-width: 64rem) {
-  :root { --portfolio-nav-height: 6rem; }
-  .hero-layout { grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr); align-items: center; gap: clamp(2.5rem, 6vw, 6.5rem); padding-top: clamp(1.25rem, 3vw, 3.25rem); }
-  .hero-portrait { min-height: clamp(32rem, 49vw, 47rem); }
+  :root { --portfolio-nav-height: 3.75rem; }
+  .hero-layout {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    min-height: calc(100svh - var(--portfolio-nav-height));
+    padding-block: clamp(1rem, 2.5svh, 1.5rem);
+  }
+  .hero-portrait {
+    min-height: 0;
+    height: clamp(24rem, calc(100svh - var(--portfolio-nav-height) - 3rem), 42rem);
+  }
+  .hero-portrait img { object-position: 7% center; transform: none; }
+  .hero-title { font-size: clamp(3.6rem, min(6.85vw, 13svh), 7rem); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy { animation: project-arrival .45s cubic-bezier(.2,.75,.3,1) both; }

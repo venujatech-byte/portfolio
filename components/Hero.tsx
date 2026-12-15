@@ -12,7 +12,7 @@ export default function Hero() {
             alt="Venuja Silva speaking into a microphone"
             fill
             preload
-            sizes="(min-width: 1024px) 90vw, 100vw"
+            sizes="(min-width: 1024px) 52vw, 100vw"
             className="object-cover object-left"
           />
           <figcaption className="absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 px-4 py-4 text-[10px] uppercase tracking-[.2em] text-neutral-300 sm:px-6">
@@ -22,7 +22,7 @@ export default function Hero() {
         </figure>
         <div className="hero-copy">
           <p className="eyebrow flex items-center gap-3"><span className="rule-accent" /> Web · Systems · Embedded</p>
-          <h1 id="hero-title" className="mt-5 max-w-[11ch] text-[clamp(3.2rem,7.6vw,7.25rem)] font-semibold leading-[.91] tracking-[-.075em] text-white">
+          <h1 id="hero-title" className="hero-title mt-5 max-w-[11ch] text-[clamp(3.2rem,7.6vw,7.25rem)] font-semibold leading-[.91] tracking-[-.075em] text-white">
             Venuja <span className="text-blue-400">Silva.</span>
           </h1>
           <p className="mt-6 max-w-[34rem] text-base font-semibold leading-relaxed text-neutral-200 sm:text-lg">

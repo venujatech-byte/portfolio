@@ -100,10 +100,8 @@ export default function Navbar() {
     <>
       <header
         ref={headerRef}
-        className={`portfolio-nav fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled || mobileMenuOpen
-            ? "glass-nav shadow-lg shadow-black/40"
-            : "bg-transparent"
+        className={`portfolio-nav fixed inset-x-0 top-0 z-50 ${
+          scrolled || mobileMenuOpen ? "shadow-lg shadow-black/40" : ""
         }`}
       >
         <div className="max-w-[91rem] mx-auto px-4 sm:px-8 lg:px-10">
